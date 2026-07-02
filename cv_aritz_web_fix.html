@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aritz Pérez Aguilar — Técnico de Sistemas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1315;
+    --bg-alt:#121A1D;
+    --panel:#161F23;
+    --panel-line:#25333A;
+    --text:#E7ECEE;
+    --text-dim:#8FA1A8;
+    --text-faint:#546167;
+    --amber:#F2A93B;
+    --cyan:#57D9C4;
+    --danger:#E1614C;
+    --mono:'JetBrains Mono', monospace;
+    --sans:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--amber); color:#0D1315; }
+
+  /* mesh gradient background */
+  .mesh-bg{ position:fixed; inset:0; z-index:0; overflow:hidden; background:#000; }
+  .mesh-blob{ position:absolute; border-radius:50%; filter:blur(100px); mix-blend-mode:screen; will-change:transform; }
+  .blob-a{ width:600px; height:600px; top:-15%; left:-10%; background:radial-gradient(circle, var(--cyan), transparent 70%); opacity:.28; animation:float-a 20s ease-in-out infinite; }
+  .blob-b{ width:560px; height:560px; bottom:-15%; right:-10%; background:radial-gradient(circle, var(--amber), transparent 70%); opacity:.22; animation:float-b 24s ease-in-out infinite; }
+  .blob-c{ width:480px; height:480px; top:35%; left:45%; background:radial-gradient(circle, #ffffff, transparent 70%); opacity:.05; animation:float-c 28s ease-in-out infinite; }
+  @keyframes float-a{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(80px,60px) scale(1.15); } }
+  @keyframes float-b{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(-70px,-50px) scale(1.1); } }
+  @keyframes float-c{ 0%,100%{ transform:translate(-50%,-50%) scale(1); } 50%{ transform:translate(-40%,-60%) scale(1.2); } }
+
+  /* grid texture */
+  .grid-overlay{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      linear-gradient(var(--panel-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--panel-line) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:0.12;
+  }
+
+  a{color:inherit;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 40px;
+    background:rgba(13,19,21,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--panel-line);
+  }
+  .logo{
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:2px;
+    color:var(--amber);
+  }
+  .logo span{color:var(--text-dim);}
+  .navlinks{ display:flex; gap:32px; font-family:var(--mono); font-size:12px; letter-spacing:1px; }
+  .navlinks a{ color:var(--text-dim); text-decoration:none; transition:color .2s; position:relative; }
+  .navlinks a:hover{ color:var(--cyan); }
+  .status-dot{
+    display:inline-block; width:6px; height:6px; border-radius:50%;
+    background:var(--cyan); margin-right:8px; box-shadow:0 0 8px var(--cyan);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+  @media (max-width:780px){ .navlinks{display:none;} }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:120px 40px 60px;
+    position:relative; 
+    z-index:1;
+    max-width:980px; 
+    margin:0 auto;
+    background: transparent; /* Fix background inheritances */
+  }
+  .terminal{
+    font-family:var(--mono); font-size:13px; color:var(--text-faint);
+    margin-bottom:36px; min-height:150px;
+  }
+  .terminal .line{ opacity:0; animation:fadeIn .25s forwards; white-space:pre-wrap; }
+  .terminal .ok{ color:var(--cyan); }
+  .terminal .warn{ color:var(--amber); }
+  @keyframes fadeIn{ to{ opacity:1; } }
+
+  .hero-name{
+    font-family:var(--mono); font-weight:700;
+    font-size:clamp(38px, 7vw, 82px);
+    line-height:1.02; letter-spacing:-1px;
+    color:var(--text);
+    opacity:0;
+  }
+  .hero-name.reveal{ animation:fadeIn .4s ease forwards; }
+  .hero-name span{ display:block; }
+
+  .hero-role{
+    font-family:var(--mono); font-weight:600; font-size:clamp(14px,2.2vw,18px);
+    color:var(--amber); margin-top:16px; letter-spacing:1px;
+    opacity:0;
+  }
+  .hero-role.reveal{ animation:fadeIn .4s ease forwards; }
+
+  .hero-desc{
+    margin-top:22px; max-width:560px; color:var(--text-dim); font-size:15px;
+    opacity:0;
+  }
+  .hero-desc.reveal{ animation:rise .7s ease .3s forwards; }
+  @keyframes rise{ to{ opacity:1; transform:translateY(0); } }
+
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:14px 28px; margin-top:34px;
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+    opacity:0;
+  }
+  .hero-meta.reveal{ animation:rise .7s ease .45s forwards; }
+  .hero-meta a{ text-decoration:none; }
+  .hero-meta a:hover{ color:var(--cyan); }
+
+  .scroll-hint{
+    position:absolute; bottom:36px; left:40px;
+    font-family:var(--mono); font-size:11px; color:var(--text-faint);
+    display:flex; align-items:center; gap:8px;
+  }
+  .scroll-hint .bar{ width:1px; height:28px; background:var(--text-faint); position:relative; overflow:hidden; }
+  .scroll-hint .bar::after{
+    content:''; position:absolute; top:-28px; left:0; width:1px; height:28px; background:var(--cyan);
+    animation:scrolldrop 1.8s infinite;
+  }
+  @keyframes scrolldrop{ to{ top:28px; } }
+
+  /* ===== SECTION SHELL ===== */
+  section{ position:relative; z-index:1; padding:100px 40px; max-width:980px; margin:0 auto; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:2px;
+    display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .eyebrow::before{ content:''; width:24px; height:1px; background:var(--amber); }
+  h2.section-title{
+    font-family:var(--mono); font-weight:700; font-size:clamp(24px,3.4vw,34px);
+    margin-bottom:44px; letter-spacing:-.5px;
+  }
+
+  /* ===== EXPERIENCE LOG ===== */
+  .log{ display:flex; flex-direction:column; }
+  .log-entry{
+    border-left:2px solid var(--panel-line);
+    padding:0 0 44px 28px; position:relative;
+  }
+  .log-entry:last-child{ padding-bottom:0; }
+  .log-entry::before{
+    content:''; position:absolute; left:-7px; top:2px; width:12px; height:12px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--cyan);
+  }
+  .log-entry.featured::before{ background:var(--amber); border-color:var(--amber); box-shadow:0 0 12px rgba(242,169,59,.6); }
+  .log-head{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+  .log-role{ font-weight:700; font-size:19px; }
+  .log-org{ color:var(--cyan); font-family:var(--mono); font-size:13px; }
+  
+  /* Pill design for the experience dates matching organizational brand colors */
+  .log-date{
+    margin-left:auto; font-family:var(--mono); font-size:11px; font-weight:600;
+    padding:4px 12px; border-radius:20px; white-space:nowrap;
+  }
+  .log-entry.featured .log-date {
+    background: rgba(87, 217, 196, 0.15);
+    color: var(--cyan);
+    border: 1px solid rgba(87, 217, 196, 0.3);
+  }
+  .log-entry:not(.featured) .log-date {
+    background: rgba(242, 169, 59, 0.15);
+    color: var(--amber);
+    border: 1px solid rgba(242, 169, 59, 0.3);
+  }
+  
+  .log-tasks{ margin-top:14px; color:var(--text-dim); font-size:14.5px; }
+  .log-tasks li{ list-style:none; padding-left:18px; position:relative; margin-bottom:9px; }
+  .log-tasks li::before{ content:'▹'; position:absolute; left:0; color:var(--amber); }
+
+  /* ===== SKILLS: spec sheet ===== */
+  .spec-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;
+  }
+  @media (max-width:700px){ .spec-grid{ grid-template-columns:1fr; } }
+  .spec-cell{
+    position:relative; background:var(--bg-alt); border:1px solid var(--panel-line);
+    border-radius:16px; padding:26px 26px; overflow:hidden;
+    transition:border-color .3s, transform .3s;
+  }
+  .spec-cell:hover{ transform:translateY(-3px); border-color:transparent; }
+  .spec-cell::before{
+    content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .35s; z-index:0;
+    background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), var(--spot-color, var(--cyan)) , transparent 65%);
+    mix-blend-mode:screen; filter:blur(4px);
+  }
+  .spec-cell:hover::before{ opacity:.22; }
+  .spec-cell::after{
+    content:''; position:absolute; inset:0; border-radius:16px; padding:1px; pointer-events:none; opacity:0; transition:opacity .35s; z-index:0;
+    background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), var(--spot-color, var(--cyan)), transparent 70%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .spec-cell:hover::after{ opacity:.9; }
+  .spec-cat{ font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:1.5px; margin-bottom:14px; position:relative; z-index:1; }
+  .spec-cell ul{ list-style:none; position:relative; z-index:1; }
+  .spec-cell li{ font-size:14px; color:var(--text-dim); padding:5px 0; display:flex; gap:9px; align-items:flex-start; }
+  .spec-cell li::before{ content:'—'; color:var(--text-faint); }
+
+  /* ===== EDUCATION timeline ===== */
+  .edu-grid{ display:grid; gap:18px; }
+  .edu-item{
+    display:grid; grid-template-columns:110px 1fr; gap:20px; align-items:start;
+    padding:18px 0; border-bottom:1px solid var(--panel-line);
+  }
+  .edu-item:last-child{ border-bottom:none; }
+  .edu-year{ font-family:var(--mono); color:var(--cyan); font-size:13px; }
+  .edu-title{ font-weight:600; font-size:15.5px; }
+  .edu-sub{ color:var(--text-faint); font-size:13px; margin-top:3px; }
+
+  /* ===== LANG + OTHER two-col ===== */
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  @media (max-width:700px){ .two-col{ grid-template-columns:1fr; } }
+  .lang-bar-track{ height:5px; background:var(--panel-line); border-radius:3px; overflow:hidden; margin-top:8px; }
+  .lang-bar-fill{ height:100%; background:linear-gradient(90deg, var(--cyan), var(--amber)); border-radius:3px; }
+  .lang-row{ margin-bottom:18px; }
+  .lang-row-head{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:12px; color:var(--text-dim); }
+
+  /* ===== CONTACT / FOOTER ===== */
+  footer{
+    position:relative; z-index:1; padding:90px 40px 50px; text-align:center;
+    border-top:1px solid var(--panel-line); margin-top:40px;
+  }
+  .contact-title{ font-family:var(--mono); font-weight:700; font-size:clamp(26px,4vw,42px); margin-bottom:20px; }
+  .contact-links{ display:flex; justify-content:center; gap:26px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; margin-top:26px; }
+  .contact-links a{
+    text-decoration:none; color:var(--text-dim); border:1px solid var(--panel-line);
+    padding:10px 18px; border-radius:8px; transition:all .2s;
+  }
+  .contact-links a:hover{ color:var(--bg); background:var(--cyan); border-color:var(--cyan); }
+  .foot-note{ margin-top:50px; font-family:var(--mono); font-size:11px; color:var(--text-faint); }
+
+  .reveal-on-scroll{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal-on-scroll.visible{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="mesh-bg">
+  <div class="mesh-blob blob-a"></div>
+  <div class="mesh-blob blob-b"></div>
+  <div class="mesh-blob blob-c"></div>
+</div>
+<div class="grid-overlay"></div>
+
+<nav>
+  <div class="logo">A<span>/</span>P<span>_SYS</span></div>
+  <div class="navlinks">
+    <a href="#experiencia"><span class="status-dot"></span>EXPERIENCIA</a>
+    <a href="#competencias">COMPETENCIAS</a>
+    <a href="#educacion">EDUCACIÓN</a>
+    <a href="#contacto">CONTACTO</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="terminal" id="terminal"></div>
+  <h1 class="hero-name" id="heroName"><span id="scrambleLine1">ARITZ PÉREZ</span><span id="scrambleLine2">AGUILAR</span></h1>
+  <div class="hero-role" id="heroRole"><span id="scrambleRole">TÉCNICO DE SISTEMAS MICROINFORMÁTICOS Y REDES</span></div>
+  <p class="hero-desc" id="heroDesc">Mantenimiento de hardware, sistemas operativos, redes locales y soporte técnico. Enfocado en diagnóstico, resolución de incidencias y mejora continua de infraestructuras IT.</p>
+  <div class="hero-meta" id="heroMeta">
+    <span>📍 Madrid, España</span>
+    <a href="mailto:Aritzperezaguilar@gmail.com">✉ Aritzperezaguilar@gmail.com</a>
+  </div>
+  <div class="scroll-hint"><div class="bar"></div>SCROLL</div>
+</header>
+
+<section id="experiencia">
+  <div class="eyebrow reveal-on-scroll">LOG_DE_SISTEMA</div>
+  <h2 class="section-title reveal-on-scroll">Experiencia laboral</h2>
+
+  <div class="log">
+    <div class="log-entry featured reveal-on-scroll">
+      <div class="log-head">
+        <span class="log-role">Técnico de Soporte Informático — Hardware y Software</span>
+        <span class="log-date">Feb. 2026 — Jun. 2026</span>
+      </div>
+      <div class="log-org">CNIC (Centro Nacional de Investigaciones Cardiovasculares) · Madrid</div>
+      <ul class="log-tasks">
+        <li>Diagnóstico, mantenimiento y sustitución de componentes hardware (RAM, discos, fuentes de alimentación) en sobremesa y portátiles.</li>
+        <li>Mantenimiento preventivo, limpieza técnica y organización de armarios técnicos (racks) y adaptadores KVM.</li>
+        <li>Clonación y restauración de imágenes de disco para despliegue y recuperación de equipos.</li>
+        <li>Configuración de sistemas operativos, cuentas de usuario/dominio, impresoras en red e instalación de software.</li>
+        <li>Elaboración de diagramas de red, resolución de incidencias e inventariado y copias de seguridad.</li>
+        <li>Soporte de acceso remoto (Citrix, TeamViewer, Zoom) y gestores de contenidos web.</li>
+      </ul>
+    </div>
+
+    <div class="log-entry reveal-on-scroll">
+      <div class="log-head">
+        <span class="log-role">Sales Assistant</span>
+        <span class="log-date">Sept. 2024 — Ene. 2025</span>
+      </div>
+      <div class="log-org" style="color: var(--amber);">Nike · Madrid</div>
+      <ul class="log-tasks">
+        <li>Gestión de caja y atención personalizada al cliente.</li>
+        <li>Recepción de mercancía y gestión de inventario; organización del espacio en almacén.</li>
+      </ul>
+    </div>
+
+    <div class="log-entry reveal-on-scroll">
+      <div class="log-head">
+        <span class="log-role">Sales Assistant</span>
+        <span class="log-date">Nov. 2023 — Sept. 2024</span>
+      </div>
+      <div class="log-org" style="color: var(--amber);">Adidas · Madrid</div>
+      <ul class="log-tasks">
+        <li>Control de caja, cobro personalizado y gestión de pedidos online.</li>
+        <li>Preparación de envíos y serigrafía de camisetas.</li>
+      </ul>
+    </div>
+
+    <div class="log-entry reveal-on-scroll">
+      <div class="log-head">
+        <span class="log-role">Sales Assistant</span>
+        <span class="log-date">Jun. 2023 — Sept. 2023</span>
+      </div>
+      <div class="log-org" style="color: var(--amber);">Foot Locker · Madrid</div>
+      <ul class="log-tasks">
+        <li>Gestión de ventas y responsabilidades en apertura y cierre de tienda.</li>
+        <li>Establecimiento de relaciones sólidas con clientes recurrentes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="competencias">
+  <div class="eyebrow reveal-on-scroll">SPEC_SHEET</div>
+  <h2 class="section-title reveal-on-scroll">Competencias técnicas</h2>
+  <div class="spec-grid reveal-on-scroll">
+    <div class="spec-cell" style="--spot-color:#57D9C4;">
+      <div class="spec-cat">HARDWARE</div>
+      <ul>
+        <li>Montaje y mantenimiento de equipos</li>
+        <li>Clonación y restauración de imágenes de disco</li>
+        <li>Gestión de armarios técnicos y KVM</li>
+      </ul>
+    </div>
+    <div class="spec-cell" style="--spot-color:#F2A93B;">
+      <div class="spec-cat">SOFTWARE Y SISTEMAS</div>
+      <ul>
+        <li>Windows / Linux</li>
+        <li>Administración de dominios y usuarios</li>
+        <li>Paquete Office / suites ofimáticas</li>
+      </ul>
+    </div>
+    <div class="spec-cell" style="--spot-color:#57D9C4;">
+      <div class="spec-cat">REDES</div>
+      <ul>
+        <li>Redes locales y resolución de incidencias</li>
+        <li>Diagramas de red</li>
+        <li>Impresoras y recursos compartidos</li>
+      </ul>
+    </div>
+    <div class="spec-cell" style="--spot-color:#F2A93B;">
+      <div class="spec-cat">SEGURIDAD Y SOPORTE</div>
+      <ul>
+        <li>Copias de seguridad e inventariado</li>
+        <li>Acceso remoto (Citrix, TeamViewer, Zoom)</li>
+        <li>Soporte técnico a usuarios</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="educacion">
+  <div class="eyebrow reveal-on-scroll">TRAYECTORIA</div>
+  <h2 class="section-title reveal-on-scroll">Educación</h2>
+  <div class="edu-grid">
+    <div class="edu-item reveal-on-scroll">
+      <div class="edu-year">2026</div>
+      <div><div class="edu-title">Grado Medio en Sistemas Microinformáticos y Redes (SMR)</div><div class="edu-sub">IES Villaverde, Madrid</div></div>
+    </div>
+    <div class="edu-item reveal-on-scroll">
+      <div class="edu-year">2018</div>
+      <div><div class="edu-title">Título en ESO</div><div class="edu-sub">IES Beatriz Galindo, Madrid</div></div>
+    </div>
+    <div class="edu-item reveal-on-scroll">
+      <div class="edu-year">2017</div>
+      <div><div class="edu-title">Título B2 de Francés</div><div class="edu-sub">Instituto Francés de Madrid</div></div>
+    </div>
+    <div class="edu-item reveal-on-scroll">
+      <div class="edu-year">2015</div>
+      <div><div class="edu-title">Título C1 de Inglés</div><div class="edu-sub">English College de Madrid</div></div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:60px;">
+    <div class="reveal-on-scroll">
+      <div class="spec-cat" style="margin-bottom:16px;">IDIOMAS</div>
+      <div class="lang-row"><div class="lang-row-head"><span>Español</span><span>Nativo</span></div><div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div></div>
+      <div class="lang-row"><div class="lang-row-head"><span>Inglés</span><span>C1</span></div><div class="lang-bar-track"><div class="lang-bar-fill" style="width:88%"></div></div></div>
+      <div class="lang-row"><div class="lang-row-head"><span>Francés</span><span>B2</span></div><div class="lang-bar-track"><div class="lang-bar-fill" style="width:70%"></div></div></div>
+    </div>
+    <div class="reveal-on-scroll">
+      <div class="spec-cat" style="margin-bottom:16px;">OTROS</div>
+      <ul style="list-style:none; color:var(--text-dim); font-size:14px;">
+        <li style="padding:6px 0;">— Carnet de conducir B</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="eyebrow reveal-on-scroll" style="justify-content:center;">STATUS: DISPONIBLE</div>
+  <div class="contact-title reveal-on-scroll">Hablemos.</div>
+  <div class="contact-links reveal-on-scroll">
+    <a href="mailto:Aritzperezaguilar@gmail.com">✉ Aritzperezaguilar@gmail.com</a>
+    <span>📍 Madrid, 28018</span>
+  </div>
+  <div class="foot-note">Aritz Pérez Aguilar — Owner of Kairos Studio</div>
+</footer>
+
+<script>
+  // Boot sequence
+  const lines = [
+    { text: "$ init aritz_perez_aguilar.sys", cls:"" },
+    { text: "  loading modules: HARDWARE, REDES, SISTEMAS...", cls:"" },
+    { text: "  [OK] perfil cargado", cls:"ok" },
+    { text: "  [OK] experiencia verificada", cls:"ok" }
+  ];
+  const term = document.getElementById('terminal');
+  lines.forEach((l,i)=>{
+    const div = document.createElement('div');
+    div.className = 'line ' + l.cls;
+    div.textContent = l.text;
+    div.style.animationDelay = (i*0.28)+'s';
+    term.appendChild(div);
+  });
+
+  // Text scramble effect
+  const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*';
+  function scrambleText(el, finalText, duration=900, speed=35){
+    return new Promise(resolve=>{
+      const steps = duration/speed;
+      let step = 0;
+      const interval = setInterval(()=>{
+        const progress = step/steps;
+        let out = '';
+        for(let i=0;i<finalText.length;i++){
+          if(finalText[i]===' '){ out+=' '; continue; }
+          out += (progress*finalText.length > i) ? finalText[i] : SCRAMBLE_CHARS[Math.floor(Math.random()*SCRAMBLE_CHARS.length)];
+        }
+        el.textContent = out;
+        step++;
+        if(step>steps){ clearInterval(interval); el.textContent = finalText; resolve(); }
+      }, speed);
+    });
+  }
+
+  setTimeout(async ()=>{
+    document.getElementById('heroName').classList.add('reveal');
+    document.getElementById('heroRole').classList.add('reveal');
+    await scrambleText(document.getElementById('scrambleLine1'), 'ARITZ PÉREZ');
+    await scrambleText(document.getElementById('scrambleLine2'), 'AGUILAR');
+    await scrambleText(document.getElementById('scrambleRole'), 'TÉCNICO DE SISTEMAS MICROINFORMÁTICOS Y REDES', 1100, 22);
+    document.getElementById('heroDesc').classList.add('reveal');
+    document.getElementById('heroMeta').classList.add('reveal');
+  }, lines.length*280 + 150);
+
+  // Spotlight tracking on skill cards
+  document.querySelectorAll('.spec-cell').forEach(card=>{
+    card.addEventListener('pointermove', e=>{
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX-rect.left)+'px');
+      card.style.setProperty('--my', (e.clientY-rect.top)+'px');
+    });
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal-on-scroll').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
