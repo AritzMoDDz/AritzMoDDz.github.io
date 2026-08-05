@@ -3,245 +3,265 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aritz Pérez Aguilar — Técnico de Sistemas</title>
+<title>Aritz Pérez Aguilar — Sales Assistant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0D1315;
-    --bg-alt:#121A1D;
-    --panel:#161F23;
-    --panel-line:#25333A;
-    --text:#E7ECEE;
-    --text-dim:#8FA1A8;
-    --text-faint:#546167;
-    --amber:#F2A93B;
-    --cyan:#57D9C4;
-    --danger:#E1614C;
-    --mono:'JetBrains Mono', monospace;
-    --sans:'Inter', sans-serif;
+    --sage:#93AFA2;
+    --sage-deep:#5C7A6E;
+    --sage-pale:#C9D9D1;
+    --ink:#1A1C1B;
+    --ink-soft:#33362F;
+    --paper:#F7F3EA;
+    --paper-dim:#EEE7D6;
+    --pop:#E15A2C;
+    --gold:#D9A441;
+    --text:#232420;
+    --text-dim:#6B6F66;
+    --disp:'Anton', sans-serif;
+    --body:'Work Sans', sans-serif;
+    --tick:'Space Mono', monospace;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{
-    background:var(--bg);
+    background:var(--paper);
     color:var(--text);
-    font-family:var(--sans);
-    line-height:1.5;
+    font-family:var(--body);
+    line-height:1.55;
     overflow-x:hidden;
   }
-  ::selection{ background:var(--amber); color:#0D1315; }
-
-  /* spiral background */
-  .mesh-bg{ position:fixed; inset:0; z-index:0; overflow:hidden; background:#000; }
-  #spiralCanvas{ position:absolute; inset:0; width:100%; height:100%; opacity:.55; }
-  .mesh-bg::after{
-    content:''; position:absolute; inset:0;
-    background:radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,.92) 100%);
-  }
-
-  /* grid texture */
-  .grid-overlay{
-    position:fixed; inset:0; pointer-events:none; z-index:0;
-    background-image:
-      linear-gradient(var(--panel-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--panel-line) 1px, transparent 1px);
-    background-size:48px 48px;
-    opacity:0.12;
-  }
-
+  ::selection{ background:var(--pop); color:var(--paper); }
+  img{max-width:100%; display:block;}
   a{color:inherit;}
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* texture */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.05; mix-blend-mode:multiply;
+    background-image:radial-gradient(circle, #000 1px, transparent 1px);
+    background-size:3px 3px;
+  }
 
   /* ===== NAV ===== */
   nav{
-    position:fixed; top:0; left:0; right:0; z-index:50;
+    position:fixed; top:0; left:0; right:0; z-index:60;
     display:flex; align-items:center; justify-content:space-between;
-    padding:18px 40px;
-    background:rgba(13,19,21,0.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--panel-line);
+    padding:14px 40px;
+    background:rgba(247,243,234,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--ink);
   }
-  .logo{
-    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:2px;
-    color:var(--amber);
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .badge-mono{
+    width:38px; height:38px; border-radius:50%; background:var(--ink); color:var(--sage-pale);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--disp); font-size:16px; letter-spacing:0.5px; flex-shrink:0;
+    border:2px solid var(--sage);
   }
-  .logo span{color:var(--text-dim);}
-  .navlinks{ display:flex; gap:32px; font-family:var(--mono); font-size:12px; letter-spacing:1px; }
-  .navlinks a{ color:var(--text-dim); text-decoration:none; transition:color .2s; position:relative; }
-  .navlinks a:hover{ color:var(--cyan); }
-  .status-dot{
-    display:inline-block; width:6px; height:6px; border-radius:50%;
-    background:var(--cyan); margin-right:8px; box-shadow:0 0 8px var(--cyan);
-    animation:pulse 2s infinite;
+  .brand-name{ font-family:var(--disp); font-size:15px; letter-spacing:1px; }
+  .navlinks{ display:flex; align-items:center; gap:28px; font-family:var(--body); font-weight:600; font-size:13px; }
+  .navlinks a{ text-decoration:none; color:var(--text); position:relative; padding-bottom:3px; }
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--pop);
+    transition:width .25s ease;
   }
-  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
-  @media (max-width:780px){ .navlinks{display:none;} }
+  .navlinks a:hover::after{ width:100%; }
+  .open-sign{
+    display:flex; align-items:center; gap:7px; font-family:var(--tick); font-size:11px; font-weight:700;
+    color:var(--sage-deep); border:1.5px solid var(--sage-deep); border-radius:20px; padding:5px 12px;
+    letter-spacing:0.5px;
+  }
+  .open-dot{ width:8px; height:8px; border-radius:50%; background:#3E8C5C; box-shadow:0 0 6px #3E8C5C; animation:blink 1.8s infinite; }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+  @media (max-width:860px){ .navlinks a:not(.open-sign){display:none;} nav{padding:14px 20px;} }
 
-  /* ===== HERO / BOOT SEQUENCE ===== */
+  /* ===== HERO ===== */
   .hero{
-    min-height:100vh;
-    display:flex; flex-direction:column; justify-content:center;
-    padding:120px 40px 60px;
-    position:relative; z-index:1;
-    max-width:980px; margin:0 auto;
+    padding:150px 40px 70px; max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:280px 1fr; gap:60px; align-items:start;
+    position:relative; z-index:2;
   }
-  .terminal{
-    font-family:var(--mono); font-size:13px; color:var(--text-faint);
-    margin-bottom:36px; min-height:150px;
-  }
-  .terminal .line{ opacity:0; animation:fadeIn .25s forwards; white-space:pre-wrap; }
-  .terminal .ok{ color:var(--cyan); }
-  .terminal .warn{ color:var(--amber); }
-  @keyframes fadeIn{ to{ opacity:1; } }
+  @media (max-width:900px){ .hero{ grid-template-columns:1fr; padding-top:130px; } }
 
-  .hero-name{
-    font-family:var(--mono); font-weight:700;
-    font-size:clamp(38px, 7vw, 82px);
-    line-height:1.02; letter-spacing:-1px;
-    color:var(--text);
-    opacity:0;
+  .id-card{
+    background:var(--ink); color:var(--paper); border-radius:18px; padding:26px;
+    border:2px solid var(--ink); position:relative; overflow:hidden;
   }
-  .hero-name.reveal{ animation:fadeIn .4s ease forwards; }
-  .hero-name span{ display:block; }
-  @keyframes rise{ to{ opacity:1; transform:translateY(0); } }
+  .id-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:6px; background:repeating-linear-gradient(45deg, var(--sage), var(--sage) 10px, var(--pop) 10px, var(--pop) 20px);
+  }
+  .id-photo{
+    width:100%; aspect-ratio:1/1; border-radius:14px; background:var(--sage);
+    display:flex; align-items:center; justify-content:center; margin-top:14px;
+    font-family:var(--disp); font-size:64px; color:var(--ink); letter-spacing:1px;
+    border:2px dashed var(--paper-dim);
+  }
+  .id-label{ font-family:var(--tick); font-size:10px; letter-spacing:2px; color:var(--sage); margin-top:16px; }
+  .id-name{ font-family:var(--disp); font-size:19px; letter-spacing:.5px; margin-top:4px; }
+  .id-role{ font-family:var(--body); font-size:12px; color:var(--sage-pale); margin-top:2px; }
+  .id-meta{ margin-top:18px; padding-top:16px; border-top:1px dashed var(--ink-soft); display:flex; flex-direction:column; gap:9px; font-size:12px; font-family:var(--tick); color:var(--paper-dim); }
+  .id-meta span{ color:var(--sage-pale); }
 
+  .hero-copy .eyebrow{
+    font-family:var(--tick); font-size:12px; color:var(--pop); letter-spacing:2px; margin-bottom:10px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:2px; background:var(--pop); }
+  h1.hero-title{
+    font-family:var(--disp); font-weight:400; text-transform:uppercase;
+    font-size:clamp(42px,7.5vw,86px); line-height:0.94; letter-spacing:.5px;
+  }
+  h1.hero-title .accent{ color:var(--sage-deep); }
   .hero-role{
-    font-family:var(--mono); font-weight:600; font-size:clamp(14px,2.2vw,18px);
-    color:var(--amber); margin-top:16px; letter-spacing:1px;
-    opacity:0;
+    margin-top:14px; font-family:var(--body); font-weight:700; font-size:clamp(15px,2vw,19px);
+    text-transform:uppercase; letter-spacing:1.5px; color:var(--ink-soft);
   }
-  .hero-role.reveal{ animation:fadeIn .4s ease forwards; }
+  .hero-desc{ margin-top:20px; max-width:560px; font-size:16px; color:var(--text-dim); }
+  .hero-cta{ display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--body); font-weight:700; font-size:14px; padding:14px 26px; border-radius:10px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .2s ease, box-shadow .2s ease;
+    border:2px solid var(--ink);
+  }
+  .btn-primary{ background:var(--pop); color:var(--paper); border-color:var(--pop); }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 8px 0 var(--ink); }
+  .btn-secondary{ background:transparent; color:var(--ink); }
+  .btn-secondary:hover{ transform:translateY(-3px); box-shadow:0 8px 0 var(--sage-deep); border-color:var(--sage-deep); }
 
-  .hero-desc{
-    margin-top:22px; max-width:560px; color:var(--text-dim); font-size:15px;
-    opacity:0;
+  /* marquee */
+  .marquee-wrap{
+    margin-top:48px; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+    overflow:hidden; background:var(--paper-dim); position:relative;
   }
-  .hero-desc.reveal{ animation:rise .7s ease .3s forwards; }
-
-  .hero-meta{
-    display:flex; flex-wrap:wrap; gap:14px 28px; margin-top:34px;
-    font-family:var(--mono); font-size:12px; color:var(--text-faint);
-    opacity:0;
+  .marquee{ display:flex; width:max-content; animation:scroll-left 22s linear infinite; }
+  .marquee span{
+    font-family:var(--disp); font-size:20px; letter-spacing:2px; padding:14px 34px; white-space:nowrap;
+    color:var(--ink-soft); text-transform:uppercase;
   }
-  .hero-meta.reveal{ animation:rise .7s ease .45s forwards; }
-  .hero-meta a{ text-decoration:none; }
-  .hero-meta a:hover{ color:var(--cyan); }
-
-  .scroll-hint{
-    position:absolute; bottom:36px; left:40px;
-    font-family:var(--mono); font-size:11px; color:var(--text-faint);
-    display:flex; align-items:center; gap:8px;
-  }
-  .scroll-hint .bar{ width:1px; height:28px; background:var(--text-faint); position:relative; overflow:hidden; }
-  .scroll-hint .bar::after{
-    content:''; position:absolute; top:-28px; left:0; width:1px; height:28px; background:var(--cyan);
-    animation:scrolldrop 1.8s infinite;
-  }
-  @keyframes scrolldrop{ to{ top:28px; } }
+  .marquee span::after{ content:'✦'; margin-left:34px; color:var(--pop); }
+  @keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
 
   /* ===== SECTION SHELL ===== */
-  section{ position:relative; z-index:1; padding:100px 40px; max-width:980px; margin:0 auto; }
-  .eyebrow{
-    font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:2px;
-    display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  section{ position:relative; z-index:2; padding:90px 40px; max-width:1180px; margin:0 auto; }
+  .eyebrow-lg{
+    font-family:var(--tick); font-size:12px; color:var(--sage-deep); letter-spacing:2px;
+    display:flex; align-items:center; gap:10px; margin-bottom:12px;
   }
-  .eyebrow::before{ content:''; width:24px; height:1px; background:var(--amber); }
+  .eyebrow-lg::before{ content:''; width:24px; height:2px; background:var(--sage-deep); }
   h2.section-title{
-    font-family:var(--mono); font-weight:700; font-size:clamp(24px,3.4vw,34px);
-    margin-bottom:44px; letter-spacing:-.5px;
+    font-family:var(--disp); font-weight:400; text-transform:uppercase;
+    font-size:clamp(28px,4.4vw,46px); margin-bottom:14px; letter-spacing:.5px;
   }
+  .section-sub{ color:var(--text-dim); max-width:560px; margin-bottom:48px; font-size:15px; }
 
-  /* ===== EXPERIENCE LOG ===== */
-  .log{ display:flex; flex-direction:column; }
+  /* value chips */
+  .chips{ display:flex; flex-wrap:wrap; gap:14px; margin-top:8px; }
+  .chip{
+    background:var(--ink); color:var(--paper); font-family:var(--body); font-weight:600; font-size:13.5px;
+    padding:12px 18px; border-radius:30px; display:flex; align-items:center; gap:8px;
+    border:2px solid var(--ink);
+  }
+  .chip::before{ content:'★'; color:var(--gold); }
+
+  /* ===== EXPERIENCE: ID cards ===== */
+  .log{ display:flex; flex-direction:column; gap:22px; }
   .log-entry{
-    border-left:2px solid var(--panel-line);
-    padding:0 0 44px 28px; position:relative;
+    background:var(--paper); border:2px solid var(--ink); border-radius:16px; padding:26px 28px;
+    display:grid; grid-template-columns:14px 1fr; gap:22px; position:relative;
+    box-shadow:6px 6px 0 var(--org-color, var(--sage));
+    transition:transform .2s ease, box-shadow .2s ease;
   }
-  .log-entry:last-child{ padding-bottom:0; }
-  .log-entry::before{
-    content:''; position:absolute; left:-7px; top:2px; width:12px; height:12px;
-    border-radius:50%; background:var(--bg); border:2px solid var(--org-color, var(--cyan));
-  }
-  .log-entry.featured::before{ box-shadow:0 0 12px var(--org-color, var(--amber)); }
-  .log-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 14px; }
-  .log-role{ font-weight:700; font-size:19px; }
-  .log-org{ color:var(--org-color, var(--cyan)); font-family:var(--mono); font-size:13px; }
+  .log-entry:hover{ transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--org-color, var(--sage)); }
+  .log-strip{ background:var(--org-color, var(--sage)); border-radius:6px; }
+  .log-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; }
+  .log-role{ font-family:var(--disp); font-weight:400; font-size:20px; letter-spacing:.3px; text-transform:uppercase; }
+  .log-org{ font-family:var(--tick); font-size:12.5px; color:var(--org-color, var(--sage-deep)); font-weight:700; }
   .log-date{
-    margin-left:auto; font-family:var(--mono); font-size:11px; color:var(--org-color, var(--text-faint));
-    background:color-mix(in srgb, var(--org-color, var(--text-faint)) 18%, transparent);
-    border:1px solid color-mix(in srgb, var(--org-color, var(--text-faint)) 45%, transparent);
-    padding:3px 12px; border-radius:20px; white-space:nowrap; font-weight:600;
+    margin-left:auto; font-family:var(--tick); font-size:11px; color:var(--ink);
+    background:var(--paper-dim); border:1px solid var(--ink); padding:4px 12px; border-radius:20px; white-space:nowrap; font-weight:700;
   }
   .log-tasks{ margin-top:14px; color:var(--text-dim); font-size:14.5px; }
-  .log-tasks li{ list-style:none; padding-left:18px; position:relative; margin-bottom:9px; }
-  .log-tasks li::before{ content:'▹'; position:absolute; left:0; color:var(--amber); }
-  .editable-note{
-    display:inline-flex; align-items:center; gap:6px; margin-top:14px;
-    font-family:var(--mono); font-size:11px; color:var(--danger);
-    border:1px dashed var(--danger); padding:5px 10px; border-radius:6px;
-  }
+  .log-tasks li{ list-style:none; padding-left:20px; position:relative; margin-bottom:8px; }
+  .log-tasks li::before{ content:'▸'; position:absolute; left:0; color:var(--pop); font-weight:700; }
 
-  /* ===== SKILLS: spec sheet ===== */
-  .spec-grid{
-    display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;
+  /* ===== SKILLS: review tags ===== */
+  .review-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:22px; }
+  @media (max-width:700px){ .review-grid{ grid-template-columns:1fr; } }
+  .review-card{
+    position:relative; background:var(--paper); border:2px solid var(--ink); border-radius:14px 4px 14px 4px;
+    padding:24px 24px 22px; overflow:hidden;
   }
-  @media (max-width:700px){ .spec-grid{ grid-template-columns:1fr; } }
-  .spec-cell{
-    position:relative; background:var(--bg-alt); border:1px solid var(--panel-line);
-    border-radius:16px; padding:26px 26px; overflow:hidden;
-    transition:border-color .3s, transform .3s;
+  .review-card::before{
+    content:''; position:absolute; top:14px; right:-8px; width:16px; height:16px; background:var(--paper);
+    border:2px solid var(--ink); border-radius:50%; box-shadow:-2px 0 0 -1px var(--paper);
   }
-  .spec-cell:hover{ transform:translateY(-3px); border-color:transparent; }
-  .spec-cell::before{
-    content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .35s; z-index:0;
-    background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), var(--spot-color, var(--cyan)) , transparent 65%);
-    mix-blend-mode:screen; filter:blur(4px);
-  }
-  .spec-cell:hover::before{ opacity:.22; }
-  .spec-cell::after{
-    content:''; position:absolute; inset:0; border-radius:16px; padding:1px; pointer-events:none; opacity:0; transition:opacity .35s; z-index:0;
-    background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), var(--spot-color, var(--cyan)), transparent 70%);
-    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-  }
-  .spec-cell:hover::after{ opacity:.9; }
-  .spec-cat{ font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:1.5px; margin-bottom:14px; position:relative; z-index:1; }
-  .spec-cell ul{ list-style:none; position:relative; z-index:1; }
-  .spec-cell li{ font-size:14px; color:var(--text-dim); padding:5px 0; display:flex; gap:9px; align-items:flex-start; }
-  .spec-cell li::before{ content:'—'; color:var(--text-faint); }
+  .review-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
+  .review-cat{ font-family:var(--disp); font-size:17px; text-transform:uppercase; letter-spacing:.4px; }
+  .stars{ color:var(--gold); font-size:15px; letter-spacing:2px; white-space:nowrap; }
+  .review-verified{ font-family:var(--tick); font-size:10.5px; color:var(--sage-deep); margin-bottom:12px; }
+  .review-card ul{ list-style:none; }
+  .review-card li{ font-size:13.5px; color:var(--text-dim); padding:4px 0; display:flex; gap:8px; }
+  .review-card li::before{ content:'—'; color:var(--text-dim); }
 
-  /* ===== EDUCATION timeline ===== */
-  .edu-grid{ display:grid; gap:18px; }
+  /* ===== EDUCATION ===== */
+  .edu-grid{ display:grid; gap:16px; }
   .edu-item{
-    display:grid; grid-template-columns:110px 1fr; gap:20px; align-items:start;
-    padding:18px 0; border-bottom:1px solid var(--panel-line);
+    display:grid; grid-template-columns:100px 1fr; gap:20px; align-items:start;
+    padding:18px 20px; background:var(--paper-dim); border-radius:12px;
   }
-  .edu-item:last-child{ border-bottom:none; }
-  .edu-year{ font-family:var(--mono); color:var(--cyan); font-size:13px; }
-  .edu-title{ font-weight:600; font-size:15.5px; }
-  .edu-sub{ color:var(--text-faint); font-size:13px; margin-top:3px; }
+  .edu-year{ font-family:var(--disp); color:var(--sage-deep); font-size:18px; }
+  .edu-title{ font-weight:700; font-size:15.5px; }
+  .edu-sub{ color:var(--text-dim); font-size:13px; margin-top:3px; }
 
-  /* ===== LANG + OTHER two-col ===== */
-  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  /* ===== LANG + OTHER ===== */
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:44px; }
   @media (max-width:700px){ .two-col{ grid-template-columns:1fr; } }
-  .lang-bar-track{ height:5px; background:var(--panel-line); border-radius:3px; overflow:hidden; margin-top:8px; }
-  .lang-bar-fill{ height:100%; background:linear-gradient(90deg, var(--cyan), var(--amber)); border-radius:3px; }
-  .lang-row{ margin-bottom:18px; }
-  .lang-row-head{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:12px; color:var(--text-dim); }
+  .lang-bar-track{ height:8px; background:var(--paper-dim); border-radius:4px; overflow:hidden; margin-top:8px; border:1px solid var(--ink); }
+  .lang-bar-fill{ height:100%; background:repeating-linear-gradient(45deg, var(--sage), var(--sage) 6px, var(--sage-deep) 6px, var(--sage-deep) 12px); }
+  .lang-row{ margin-bottom:20px; }
+  .lang-row-head{ display:flex; justify-content:space-between; font-family:var(--body); font-weight:600; font-size:13px; }
 
-  /* ===== CONTACT / FOOTER ===== */
-  footer{
-    position:relative; z-index:1; padding:90px 40px 50px; text-align:center;
-    border-top:1px solid var(--panel-line); margin-top:40px;
+  /* ===== RECEIPT FOOTER (signature) ===== */
+  footer{ position:relative; z-index:2; padding:70px 20px 60px; }
+  .receipt-wrap{ max-width:420px; margin:0 auto; text-align:center; }
+  .receipt-wrap .eyebrow-lg{ justify-content:center; }
+  .receipt-wrap .eyebrow-lg::before{ display:none; }
+  .receipt{
+    background:#FFFDF6; color:var(--ink); font-family:var(--tick); font-size:12.5px;
+    padding:30px 26px 22px; margin-top:20px; text-align:left;
+    box-shadow:0 18px 30px -14px rgba(0,0,0,.35);
+    -webkit-mask-image: linear-gradient(90deg,#000 0 100%);
+    position:relative;
   }
-  .contact-title{ font-family:var(--mono); font-weight:700; font-size:clamp(26px,4vw,42px); margin-bottom:20px; }
-  .contact-links{ display:flex; justify-content:center; gap:26px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; margin-top:26px; }
-  .contact-links a{
-    text-decoration:none; color:var(--text-dim); border:1px solid var(--panel-line);
-    padding:10px 18px; border-radius:8px; transition:all .2s;
+  .receipt::before, .receipt::after{
+    content:''; position:absolute; left:0; right:0; height:10px;
+    background:
+      linear-gradient(135deg, #FFFDF6 25%, transparent 25.5%) 0 0,
+      linear-gradient(-135deg, #FFFDF6 25%, transparent 25.5%) 0 0;
+    background-size:14px 14px; background-color:var(--paper);
   }
-  .contact-links a:hover{ color:var(--bg); background:var(--cyan); border-color:var(--cyan); }
-  .foot-note{ margin-top:50px; font-family:var(--mono); font-size:11px; color:var(--text-faint); }
+  .receipt::before{ top:-9px; }
+  .receipt::after{ bottom:-9px; transform:rotate(180deg); }
+  .receipt h3{ font-family:var(--disp); font-size:19px; text-align:center; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+  .receipt .sub{ text-align:center; color:var(--text-dim); font-size:11px; margin-bottom:14px; }
+  .rline{ border-top:1px dashed var(--ink-soft); margin:12px 0; }
+  .ritem{ display:flex; justify-content:space-between; padding:4px 0; }
+  .ritem b{ font-weight:700; }
+  .rtotal{ display:flex; justify-content:space-between; font-weight:700; font-size:14px; margin-top:6px; }
+  .rfoot{ text-align:center; margin-top:16px; color:var(--text-dim); font-size:11px; }
+  .barcode{ height:38px; margin-top:14px; background:repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 6px, transparent 6px 9px); }
+  .contact-strip{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:34px; font-family:var(--body); font-weight:600; font-size:13px;
+  }
+  .contact-strip a{
+    text-decoration:none; padding:11px 20px; border:2px solid var(--ink); border-radius:30px; transition:all .2s ease;
+  }
+  .contact-strip a:hover{ background:var(--pop); border-color:var(--pop); color:var(--paper); transform:translateY(-2px); }
+  .foot-note{ margin-top:44px; font-family:var(--tick); font-size:11px; color:var(--text-dim); text-align:center; }
 
   .reveal-on-scroll{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
   .reveal-on-scroll.visible{ opacity:1; transform:translateY(0); }
@@ -249,142 +269,187 @@
 </head>
 <body>
 
-<div class="mesh-bg">
-  <canvas id="spiralCanvas"></canvas>
-</div>
-<div class="grid-overlay"></div>
+<div class="grain"></div>
 
 <nav>
-  <div class="logo">A<span>/</span>P<span>_SYS</span></div>
+  <a href="#" class="brand">
+    <span class="badge-mono">AP</span>
+    <span class="brand-name">ARITZ PÉREZ</span>
+  </a>
   <div class="navlinks">
-    <a href="#experiencia"><span class="status-dot"></span>EXPERIENCIA</a>
-    <a href="#competencias">COMPETENCIAS</a>
-    <a href="#educacion">EDUCACIÓN</a>
-    <a href="#contacto">CONTACTO</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#educacion">Educación</a>
+    <span class="open-sign"><span class="open-dot"></span>DISPONIBLE</span>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="terminal" id="terminal"></div>
-  <h1 class="hero-name" id="heroName"><span id="scrambleLine1">ARITZ PÉREZ</span><span id="scrambleLine2">AGUILAR</span></h1>
-  <div class="hero-role" id="heroRole"><span id="scrambleRole">TÉCNICO DE SISTEMAS MICROINFORMÁTICOS Y REDES</span></div>
-  <p class="hero-desc" id="heroDesc">Mantenimiento de hardware, sistemas operativos, redes locales y soporte técnico. Enfocado en diagnóstico, resolución de incidencias y mejora continua de infraestructuras IT.</p>
-  <div class="hero-meta" id="heroMeta">
-    <span>📍 Madrid, España</span>
-    <a href="mailto:Aritzperezaguilar@gmail.com">✉ Aritzperezaguilar@gmail.com</a>
+<header class="hero" id="sobre-mi">
+  <div class="id-card">
+    <div class="id-photo">AP</div>
+    <div class="id-label">EMPLEADO Nº 001</div>
+    <div class="id-name">Aritz Pérez Aguilar</div>
+    <div class="id-role">Sales Assistant</div>
+    <div class="id-meta">
+      <div><span>Ubicación —</span> Madrid, España</div>
+      <div><span>Turno —</span> Disponible ya</div>
+      <div><span>Idiomas —</span> ES · EN · FR</div>
+    </div>
   </div>
-  <div class="scroll-hint"><div class="bar"></div>SCROLL</div>
+
+  <div class="hero-copy">
+    <div class="eyebrow">TIENDA ABIERTA · ATENCIÓN GARANTIZADA</div>
+    <h1 class="hero-title">HOLA,<br>SOY <span class="accent">ARITZ</span></h1>
+    <div class="hero-role">El que hace que quieras volver a la tienda</div>
+    <p class="hero-desc">Dos años y medio en mostrador me han enseñado que vender no es convencer, es escuchar. Encuentro la talla, el estilo y la solución que el cliente ni sabía que buscaba — y cierro caja sin que falte un céntimo. Streetwear, sneakers y buen rollo: ese es mi terreno.</p>
+    <div class="hero-cta">
+      <a href="#contacto" class="btn btn-primary">Hablemos →</a>
+      <a href="#experiencia" class="btn btn-secondary">Ver mi trayectoria</a>
+    </div>
+  </div>
 </header>
 
+<div class="marquee-wrap">
+  <div class="marquee" id="marquee"></div>
+</div>
+
+<section id="valores">
+  <div class="eyebrow-lg reveal-on-scroll">FICHA DE EQUIPO</div>
+  <h2 class="section-title reveal-on-scroll">Lo que traigo a tu mostrador</h2>
+  <p class="section-sub reveal-on-scroll">Cuatro tiendas, un mismo instinto: que cada persona salga mejor de como entró.</p>
+  <div class="chips reveal-on-scroll">
+    <div class="chip">Cierro cada venta con una sonrisa</div>
+    <div class="chip">Cero errores en caja, siempre</div>
+    <div class="chip">Encuentro la solución perfecta</div>
+    <div class="chip">Cliente que vuelve, misión cumplida</div>
+    <div class="chip">Ritmo alto en hora punta</div>
+  </div>
+</section>
+
 <section id="experiencia">
-  <div class="eyebrow reveal-on-scroll">LOG_DE_SISTEMA</div>
+  <div class="eyebrow-lg reveal-on-scroll">HOJA DE SERVICIOS</div>
   <h2 class="section-title reveal-on-scroll">Experiencia laboral</h2>
+  <p class="section-sub reveal-on-scroll">De la caja registradora al armario técnico — cada puesto suma una herramienta nueva para resolver lo que haga falta.</p>
 
   <div class="log">
-    <div class="log-entry featured reveal-on-scroll" style="--org-color:#57D9C4;">
-      <div class="log-head">
-        <span class="log-role">Técnico de Soporte Informático — Hardware y Software</span>
-        <span class="log-date">Feb. 2026 — Jun. 2026</span>
+    <div class="log-entry reveal-on-scroll" style="--org-color:#5C7A6E;">
+      <div class="log-strip"></div>
+      <div>
+        <div class="log-head">
+          <span class="log-role">Soporte Técnico Informático</span>
+          <span class="log-date">Feb. — Jun. 2026</span>
+        </div>
+        <div class="log-org">CNIC · Centro Nacional de Investigaciones Cardiovasculares, Madrid</div>
+        <ul class="log-tasks">
+          <li>Diagnóstico y mantenimiento de equipos: la misma paciencia para resolver un fallo que para resolver una duda de cliente.</li>
+          <li>Clonación de discos, configuración de usuarios y soporte remoto (Citrix, TeamViewer, Zoom).</li>
+          <li>Trabajo en equipo con IT para que nadie se quede parado por una incidencia.</li>
+        </ul>
       </div>
-      <div class="log-org">CNIC (Centro Nacional de Investigaciones Cardiovasculares) · Madrid</div>
-      <ul class="log-tasks">
-        <li>Diagnóstico, mantenimiento y sustitución de componentes hardware (RAM, discos, fuentes de alimentación).</li>
-        <li>Clonación y restauración de imágenes de disco, configuración de sistemas operativos y cuentas de usuario/dominio.</li>
-        <li>Soporte de acceso remoto (Citrix, TeamViewer, Zoom) y colaboración con el equipo de IT en la resolución de incidencias.</li>
-      </ul>
     </div>
 
-    <div class="log-entry reveal-on-scroll" style="--org-color:#F2A93B;">
-      <div class="log-head">
-        <span class="log-role">Sales Assistant</span>
-        <span class="log-date">Sept. 2024 — Ene. 2025</span>
+    <div class="log-entry reveal-on-scroll" style="--org-color:#E15A2C;">
+      <div class="log-strip"></div>
+      <div>
+        <div class="log-head">
+          <span class="log-role">Sales Assistant</span>
+          <span class="log-date">Sept. 2024 — Ene. 2025</span>
+        </div>
+        <div class="log-org">Nike · Madrid</div>
+        <ul class="log-tasks">
+          <li>Atención personalizada y cobro ágil con PDA Assist — filas cortas, clientes contentos.</li>
+          <li>Asesoramiento experto en calzado y tecnologías de lanzamiento, hablando el idioma del sneakerhead.</li>
+          <li>Recepción de mercancía y control de stock sin perder de vista el suelo de venta.</li>
+        </ul>
       </div>
-      <div class="log-org">Nike · Madrid</div>
-      <ul class="log-tasks">
-        <li>Gestión de caja y atención personalizada al cliente.</li>
-        <li>Asesoramiento experto en moda y calzado deportivo, destacando tecnologías y lanzamientos exclusivos.</li>
-        <li>Recepción de mercancía y gestión de inventario; organización del espacio en almacén.</li>
-        <li>Serigrafía y personalización de camisetas.</li>
-        <li>Tramitación de pedidos online y coordinación de envíos.</li>
-      </ul>
     </div>
 
-    <div class="log-entry reveal-on-scroll" style="--org-color:#4C8DFF;">
-      <div class="log-head">
-        <span class="log-role">Sales Assistant</span>
-        <span class="log-date">Nov. 2023 — Sept. 2024</span>
+    <div class="log-entry reveal-on-scroll" style="--org-color:#93AFA2;">
+      <div class="log-strip"></div>
+      <div>
+        <div class="log-head">
+          <span class="log-role">Sales Assistant</span>
+          <span class="log-date">Nov. 2023 — Sept. 2024</span>
+        </div>
+        <div class="log-org">Adidas · Madrid</div>
+        <ul class="log-tasks">
+          <li>Caja, cobro y gestión de pedidos online con Stockroom y MPOS, sin perder calidez en el trato.</li>
+          <li>Serigrafía y personalización de camisetas — cada pieza, un detalle que se nota.</li>
+          <li>Venta al detalle con foco en que cada cliente se lleve justo lo que buscaba.</li>
+        </ul>
       </div>
-      <div class="log-org">Adidas · Madrid</div>
-      <ul class="log-tasks">
-        <li>Control de caja, cobro personalizado y gestión de pedidos online.</li>
-        <li>Venta al detalle y asesoramiento a clientes.</li>
-        <li>Preparación de envíos y serigrafía de camisetas.</li>
-        <li>Gestión y control de inventario en tienda.</li>
-      </ul>
     </div>
 
-    <div class="log-entry reveal-on-scroll" style="--org-color:#3ECF6E;">
-      <div class="log-head">
-        <span class="log-role">Sales Assistant</span>
-        <span class="log-date">Jun. 2023 — Sept. 2023</span>
+    <div class="log-entry reveal-on-scroll" style="--org-color:#D9A441;">
+      <div class="log-strip"></div>
+      <div>
+        <div class="log-head">
+          <span class="log-role">Sales Assistant</span>
+          <span class="log-date">Jun. — Sept. 2023</span>
+        </div>
+        <div class="log-org">Foot Locker · Madrid</div>
+        <ul class="log-tasks">
+          <li>Primeros pasos en ventas — y ya con resultados por encima de lo esperado.</li>
+          <li>Relaciones sólidas con clientes recurrentes: se acordaban de mi nombre, y yo del suyo.</li>
+          <li>Apertura, cierre y conteo de caja diario sin sorpresas.</li>
+        </ul>
       </div>
-      <div class="log-org">Foot Locker · Madrid</div>
-      <ul class="log-tasks">
-        <li>Gestión exitosa de ventas, logrando resultados destacados.</li>
-        <li>Establecimiento de relaciones sólidas con clientes recurrentes.</li>
-        <li>Promoción de productos exclusivos, maximizando la experiencia del cliente.</li>
-        <li>Responsabilidades en apertura y cierre de tienda, así como conteo y cierre de cajas.</li>
-      </ul>
     </div>
   </div>
 </section>
 
-<section id="competencias">
-  <div class="eyebrow reveal-on-scroll">SPEC_SHEET</div>
-  <h2 class="section-title reveal-on-scroll">Competencias técnicas</h2>
-  <div class="spec-grid reveal-on-scroll">
-    <div class="spec-cell" style="--spot-color:#57D9C4;">
-      <div class="spec-cat">HARDWARE</div>
+<section id="habilidades">
+  <div class="eyebrow-lg reveal-on-scroll">VALORACIONES VERIFICADAS</div>
+  <h2 class="section-title reveal-on-scroll">Habilidades</h2>
+  <p class="section-sub reveal-on-scroll">Como cualquier buen producto, mis habilidades vienen con reseñas de gente que ya las ha probado.</p>
+  <div class="review-grid reveal-on-scroll">
+    <div class="review-card">
+      <div class="review-top"><span class="review-cat">Atención al cliente</span><span class="stars">★★★★★</span></div>
+      <div class="review-verified">✓ Comprado y verificado en 4 tiendas</div>
       <ul>
+        <li>Escucha activa antes de vender nada</li>
+        <li>Asesoramiento en moda y calzado deportivo</li>
+        <li>Trato cercano, sin postureo</li>
+      </ul>
+    </div>
+    <div class="review-card">
+      <div class="review-top"><span class="review-cat">Caja y stock</span><span class="stars">★★★★★</span></div>
+      <div class="review-verified">✓ Cero descuadres reportados</div>
+      <ul>
+        <li>Apertura y cierre de caja diario</li>
+        <li>Gestión de inventario y recepción de mercancía</li>
+        <li>Manejo de Assist, Stockroom y MPOS</li>
+      </ul>
+    </div>
+    <div class="review-card">
+      <div class="review-top"><span class="review-cat">Idiomas</span><span class="stars">★★★★☆</span></div>
+      <div class="review-verified">✓ Apto para clientes de cualquier parte</div>
+      <ul>
+        <li>Inglés C1</li>
+        <li>Francés B2</li>
+        <li>Español nativo</li>
+      </ul>
+    </div>
+    <div class="review-card">
+      <div class="review-top"><span class="review-cat">Extra técnico</span><span class="stars">★★★★☆</span></div>
+      <div class="review-verified">✓ Añade valor fuera del guion</div>
+      <ul>
+        <li>Soporte informático y redes</li>
+        <li>Resolución de incidencias bajo presión</li>
         <li>Montaje y mantenimiento de equipos</li>
-        <li>Clonación y restauración de imágenes de disco</li>
-        <li>Gestión de armarios técnicos y KVM</li>
-      </ul>
-    </div>
-    <div class="spec-cell" style="--spot-color:#F2A93B;">
-      <div class="spec-cat">SOFTWARE Y SISTEMAS</div>
-      <ul>
-        <li>Windows / Linux</li>
-        <li>Administración de dominios y usuarios</li>
-        <li>Paquete Office / suites ofimáticas</li>
-      </ul>
-    </div>
-    <div class="spec-cell" style="--spot-color:#57D9C4;">
-      <div class="spec-cat">REDES</div>
-      <ul>
-        <li>Redes locales y resolución de incidencias</li>
-        <li>Diagramas de red</li>
-        <li>Impresoras y recursos compartidos</li>
-      </ul>
-    </div>
-    <div class="spec-cell" style="--spot-color:#F2A93B;">
-      <div class="spec-cat">SEGURIDAD Y SOPORTE</div>
-      <ul>
-        <li>Copias de seguridad e inventariado</li>
-        <li>Acceso remoto (Citrix, TeamViewer, Zoom)</li>
-        <li>Soporte técnico a usuarios</li>
       </ul>
     </div>
   </div>
 </section>
 
 <section id="educacion">
-  <div class="eyebrow reveal-on-scroll">TRAYECTORIA</div>
+  <div class="eyebrow-lg reveal-on-scroll">TRAYECTORIA</div>
   <h2 class="section-title reveal-on-scroll">Educación</h2>
   <div class="edu-grid">
     <div class="edu-item reveal-on-scroll">
       <div class="edu-year">2026</div>
-      <div><div class="edu-title">Grado Medio en Sistemas Microinformáticos y Redes (SMR)</div><div class="edu-sub">IES Villaverde, Madrid</div></div>
+      <div><div class="edu-title">Técnico en Sistemas Microinformáticos y Redes</div><div class="edu-sub">IES Villaverde, Madrid</div></div>
     </div>
     <div class="edu-item reveal-on-scroll">
       <div class="edu-year">2018</div>
@@ -400,159 +465,66 @@
     </div>
   </div>
 
-  <div class="two-col" style="margin-top:60px;">
+  <div class="two-col" style="margin-top:56px;">
     <div class="reveal-on-scroll">
-      <div class="spec-cat" style="margin-bottom:16px;">IDIOMAS</div>
+      <div class="eyebrow-lg" style="margin-bottom:16px;">IDIOMAS</div>
       <div class="lang-row"><div class="lang-row-head"><span>Español</span><span>Nativo</span></div><div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div></div>
       <div class="lang-row"><div class="lang-row-head"><span>Inglés</span><span>C1</span></div><div class="lang-bar-track"><div class="lang-bar-fill" style="width:88%"></div></div></div>
       <div class="lang-row"><div class="lang-row-head"><span>Francés</span><span>B2</span></div><div class="lang-bar-track"><div class="lang-bar-fill" style="width:70%"></div></div></div>
     </div>
     <div class="reveal-on-scroll">
-      <div class="spec-cat" style="margin-bottom:16px;">OTROS</div>
+      <div class="eyebrow-lg" style="margin-bottom:16px;">OTROS</div>
       <ul style="list-style:none; color:var(--text-dim); font-size:14px;">
         <li style="padding:6px 0;">— Carnet de conducir B</li>
+        <li style="padding:6px 0;">— Entusiasta de montar y personalizar PCs</li>
       </ul>
     </div>
   </div>
 </section>
 
 <footer id="contacto">
-  <div class="eyebrow reveal-on-scroll" style="justify-content:center;">STATUS: DISPONIBLE</div>
-  <div class="contact-title reveal-on-scroll">Hablemos.</div>
-  <div class="contact-links reveal-on-scroll">
-    <a href="mailto:Aritzperezaguilar@gmail.com">✉ Aritzperezaguilar@gmail.com</a>
-    <span>📍 Madrid, 28018</span>
+  <div class="receipt-wrap">
+    <div class="eyebrow-lg reveal-on-scroll">TICKET DE COMPRA</div>
+    <h2 class="section-title reveal-on-scroll" style="font-size:clamp(24px,5vw,36px);">¿Hablamos?</h2>
+
+    <div class="receipt reveal-on-scroll">
+      <h3>Aritz Pérez Aguilar</h3>
+      <div class="sub">SALES ASSISTANT · MADRID · ES</div>
+      <div class="rline"></div>
+      <div class="ritem"><span>1x Actitud positiva</span><b>incluido</b></div>
+      <div class="ritem"><span>1x Experiencia en retail (2+ años)</span><b>incluido</b></div>
+      <div class="ritem"><span>1x Gestión de caja sin errores</span><b>incluido</b></div>
+      <div class="ritem"><span>1x Idiomas ES/EN/FR</span><b>incluido</b></div>
+      <div class="ritem"><span>1x Bonus técnico (SMR)</span><b>gratis</b></div>
+      <div class="rline"></div>
+      <div class="rtotal"><span>TOTAL</span><span>Un buen fichaje</span></div>
+      <div class="barcode"></div>
+      <div class="rfoot">GRACIAS POR LA VISITA — VUELVE PRONTO<br>*** conserva este ticket ***</div>
+    </div>
+
+    <div class="contact-strip reveal-on-scroll">
+      <a href="mailto:Aritzperezaguilar@gmail.com">✉ Aritzperezaguilar@gmail.com</a>
+      <a href="tel:+34644454471">☎ +34 644 454 471</a>
+      <a href="https://aritzmoddz.github.io" target="_blank" rel="noopener">🔗 aritzmoddz.github.io</a>
+    </div>
+    <div class="foot-note">Madrid, 28018 — España</div>
   </div>
-  <div class="foot-note">Aritz Pérez Aguilar — Owner of Kairos Studio</div>
 </footer>
 
 <script>
-  // Boot sequence
-  const lines = [
-    { text: "$ init aritz_perez_aguilar.sys", cls:"" },
-    { text: "  loading modules: HARDWARE, REDES, SISTEMAS...", cls:"" },
-    { text: "  [OK] perfil cargado", cls:"ok" },
-    { text: "  [OK] experiencia verificada", cls:"ok" }
-  ];
-  const term = document.getElementById('terminal');
-  lines.forEach((l,i)=>{
-    const div = document.createElement('div');
-    div.className = 'line ' + l.cls;
-    div.textContent = l.text;
-    div.style.animationDelay = (i*0.28)+'s';
-    term.appendChild(div);
-  });
+  // marquee content
+  const brands = ["NIKE","ADIDAS","FOOT LOCKER","CNIC","STREETWEAR","ATENCIÓN AL CLIENTE"];
+  const mq = document.getElementById('marquee');
+  const set = document.createElement('div');
+  set.style.display = 'flex';
+  brands.forEach(b=>{ const s = document.createElement('span'); s.textContent = b; set.appendChild(s); });
+  mq.appendChild(set);
+  mq.appendChild(set.cloneNode(true));
 
-  // Text scramble effect
-  const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*';
-  function scrambleText(el, finalText, duration=900, speed=35){
-    return new Promise(resolve=>{
-      const steps = duration/speed;
-      let step = 0;
-      const interval = setInterval(()=>{
-        const progress = step/steps;
-        let out = '';
-        for(let i=0;i<finalText.length;i++){
-          if(finalText[i]===' '){ out+=' '; continue; }
-          out += (progress*finalText.length > i) ? finalText[i] : SCRAMBLE_CHARS[Math.floor(Math.random()*SCRAMBLE_CHARS.length)];
-        }
-        el.textContent = out;
-        step++;
-        if(step>steps){ clearInterval(interval); el.textContent = finalText; resolve(); }
-      }, speed);
-    });
-  }
-
-  setTimeout(async ()=>{
-    document.getElementById('heroName').classList.add('reveal');
-    document.getElementById('heroRole').classList.add('reveal');
-    await scrambleText(document.getElementById('scrambleLine1'), 'ARITZ PÉREZ');
-    await scrambleText(document.getElementById('scrambleLine2'), 'AGUILAR');
-    await scrambleText(document.getElementById('scrambleRole'), 'TÉCNICO DE SISTEMAS MICROINFORMÁTICOS Y REDES', 1100, 22);
-    document.getElementById('heroDesc').classList.add('reveal');
-    document.getElementById('heroMeta').classList.add('reveal');
-  }, lines.length*280 + 150);
-
-  // Spiral background animation (vanilla canvas, no external deps)
-  (function(){
-    const canvas = document.getElementById('spiralCanvas');
-    const ctx = canvas.getContext('2d');
-    let w, h, dpr;
-    function resize(){
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth; h = window.innerHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0,0,w,h);
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    const NUM = 420;
-    const TURNS = 5;
-    const stars = [];
-    for(let i=0;i<NUM;i++){
-      stars.push({
-        p0: Math.random(),           // starting position along spiral life [0,1)
-        speed: 0.00035 + Math.random()*0.00035,
-        rMax: 60 + Math.random()*40,
-        wobble: Math.random()*Math.PI*2,
-        size: 0.6 + Math.random()*1.6
-      });
-    }
-
-    function ease(p, g){ return p<0.5 ? 0.5*Math.pow(2*p,g) : 1-0.5*Math.pow(2*(1-p),g); }
-
-    let t = 0;
-    function render(){
-      t += 1/60;
-      ctx.fillStyle = 'rgba(0,0,0,0.16)';
-      ctx.fillRect(0,0,w,h);
-
-      ctx.save();
-      ctx.translate(w/2, h/2);
-      const rotation = t*0.05;
-      ctx.rotate(rotation);
-
-      const maxR = Math.min(w,h) * 0.62;
-      ctx.fillStyle = '#ffffff';
-
-      for(const s of stars){
-        let p = (s.p0 + t*s.speed) % 1;
-        const pe = ease(p, 1.8);
-        const theta = 2*Math.PI*TURNS*Math.sqrt(pe) + s.wobble*0.15;
-        const r = maxR * Math.sqrt(pe);
-        const x = r*Math.cos(theta);
-        const y = r*Math.sin(theta);
-        const alpha = 0.15 + 0.85*pe;
-        const size = s.size * (0.4 + 1.1*pe);
-        ctx.globalAlpha = alpha;
-        ctx.beginPath();
-        ctx.arc(x, y, size, 0, Math.PI*2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      ctx.restore();
-      requestAnimationFrame(render);
-    }
-    requestAnimationFrame(render);
-  })();
-
-  // Spotlight tracking on skill cards
-  document.querySelectorAll('.spec-cell').forEach(card=>{
-    card.addEventListener('pointermove', e=>{
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX-rect.left)+'px');
-      card.style.setProperty('--my', (e.clientY-rect.top)+'px');
-    });
-  });
-
-  // Scroll reveal
+  // scroll reveal
   const obs = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } });
-  }, { threshold:0.15 });
+  }, { threshold:0.12 });
   document.querySelectorAll('.reveal-on-scroll').forEach(el=>obs.observe(el));
 </script>
 
