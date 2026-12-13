@@ -1,65 +1,163 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171a18">
-<meta name="description" content="Portfolio profesional de Aritz Pérez Aguilar: retail management, liderazgo de equipos, operaciones y análisis de KPIs.">
-<title>Aritz Pérez Aguilar | Retail Management & Operations</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#191d1a">
+<meta name="description" content="Portfolio personal de Aritz Pérez Aguilar: experiencia retail, coordinación de equipos, operaciones y gestión.">
+<title>Aritz Pérez Aguilar | Retail, People & Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f1efe8;--paper:#fffdf8;--ink:#191d1a;--muted:#69716a;--line:#d9ded6;--green:#315d49;--pale:#dce7df;--orange:#d66b43;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Oswald',sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.mono,.eyebrow,.nav a,.metric-label{font-family:var(--mono)}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green)}.muted{color:var(--muted)}
-nav{height:68px;position:sticky;top:0;z-index:10;background:#f1efe8ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;text-decoration:none;font-size:13px;letter-spacing:.5px;display:flex;align-items:center;gap:10px}.mark{background:var(--ink);color:white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font:500 14px var(--display)}.links{display:flex;gap:22px;align-items:center}.links a{font-size:10px;letter-spacing:.7px;text-transform:uppercase;text-decoration:none;color:var(--muted)}.links a:hover{color:var(--green)}.links .cta{background:var(--ink);color:white;padding:9px 13px;border-radius:3px}
-.hero{padding:76px 0 62px;display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center}.hero h1{font:500 clamp(62px,9vw,108px)/.91 var(--display);text-transform:uppercase;margin:20px 0;letter-spacing:-1px}.hero h1 span{color:var(--green)}.role{font-weight:800;letter-spacing:1.2px;text-transform:uppercase;font-size:14px}.intro{font-size:16px;color:var(--muted);max-width:660px;margin-top:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;text-decoration:none;padding:12px 17px;border:1px solid var(--ink);border-radius:3px;font-size:12px;font-weight:800}.btn.primary{background:var(--green);border-color:var(--green);color:white}.profile{background:var(--ink);color:white;padding:17px;border-radius:5px;max-width:310px;justify-self:end;width:100%;box-shadow:12px 12px 0 var(--pale)}.photo{aspect-ratio:4/4.5;background:#89978e;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}.profile-info{padding:15px 3px 3px}.profile-info strong{display:block;font:500 24px var(--display);text-transform:uppercase}.profile-info small{font:10px/1.9 var(--mono);color:#c6d1c9}
-.ticker{overflow:hidden;background:var(--paper);border-block:1px solid var(--line)}.ticker-inner{display:flex;width:max-content;gap:35px;padding:13px 0;animation:slide 34s linear infinite}.ticker span{font:11px var(--mono);letter-spacing:1px;white-space:nowrap}.ticker b{color:var(--orange);padding-left:35px}@keyframes slide{to{transform:translateX(-50%)}}
-section{padding:84px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}.head h2{font:500 clamp(36px,6vw,58px)/1.02 var(--display);text-transform:uppercase;max-width:680px}.head p{font-size:13px;color:var(--muted);max-width:380px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card,.kpi,.panel,.case,.job{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:21px}.card .number{font:500 30px var(--display);color:var(--green)}.card h3{font-size:14px;margin:8px 0 5px}.card p,.skill p{font-size:12px;color:var(--muted)}
-.dark{background:var(--ink);color:white}.dark .head p{color:#aeb8b0}.dark .eyebrow{color:#a7c3b0}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.kpi{background:#222824;border-color:#3b443e;min-height:133px}.metric-label{font-size:10px;color:#b5c3b8;text-transform:uppercase;letter-spacing:1px}.kpi strong{display:block;font:500 26px var(--display);margin:10px 0 3px}.kpi p{font-size:11px;color:#aeb8b0}.note{font-size:11px;color:#aeb8b0;margin-top:16px}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.skill{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:4px}.skill .icon{width:32px;height:32px;display:grid;place-items:center;background:var(--pale);color:var(--green);font:500 17px var(--display);border-radius:3px}.skill h3{font:500 22px var(--display);text-transform:uppercase;margin:13px 0 6px}.skill ul{margin:10px 0 0 16px;font-size:11px;color:var(--muted)}.skill li{padding:3px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h3{font:500 24px var(--display);text-transform:uppercase;margin-bottom:13px}.routine{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.routine div{padding:12px;background:var(--bg)}.routine b{display:block;font:500 18px var(--display);color:var(--green)}.routine span{font-size:11px;color:var(--muted)}.list{list-style:none}.list li{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.list li:last-child{border:0}.cases{display:grid;grid-template-columns:1fr 1fr;gap:14px}.case .tag{font:10px var(--mono);color:var(--orange)}.case h3{font:500 26px var(--display);text-transform:uppercase;margin:8px 0}.case p,.case li{font-size:12px;color:var(--muted)}.case ol{margin:12px 0 0 17px}.demo{display:inline-block;background:#fff0e8;color:#9e4b2d;padding:4px 7px;font:10px var(--mono);margin-top:12px}
-.lab{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px}.calc{background:var(--paper);border:1px solid var(--line);padding:22px}.calc h3{font:500 24px var(--display);text-transform:uppercase}.field{margin:13px 0}.field label{display:flex;justify-content:space-between;font:11px var(--mono)}input[type=range]{width:100%;accent-color:var(--green)}.result{background:var(--green);color:white;padding:22px;border-radius:4px}.result small{font:10px var(--mono)}.result strong{display:block;font:500 52px var(--display)}.result p{font-size:12px;color:#e0e9e2}.formulas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.formula{background:var(--paper);border:1px solid var(--line);padding:12px}.formula b{font-size:11px;display:block}.formula span{font:10px var(--mono);color:var(--muted)}
-.jobs{display:grid;gap:11px}.job{display:grid;grid-template-columns:160px 1fr;gap:20px}.date{font:10px var(--mono);color:var(--green)}.job h3{font:500 22px var(--display);text-transform:uppercase}.company{font:10px var(--mono);color:var(--muted);margin:3px 0 7px}.job p{font-size:12px;color:var(--muted)}
-footer{background:var(--green);color:white;padding:60px 0}.footer{display:flex;justify-content:space-between;gap:30px;align-items:end}.footer h2{font:500 clamp(42px,7vw,72px)/.95 var(--display);text-transform:uppercase}.footer p{font-size:12px;color:#d5e0d8;max-width:390px;margin-top:13px}.footlinks{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.footlinks a{border:1px solid #ffffff88;padding:9px 12px;text-decoration:none;font-size:11px;border-radius:3px}.copyright{font:10px var(--mono);color:#c6d8cc;margin-top:40px}
-@media(max-width:850px){.hero{grid-template-columns:1fr .65fr;gap:25px}.links{gap:12px}.links a:not(.cta){display:none}.kpis{grid-template-columns:repeat(2,1fr)}.skills{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.wrap{width:calc(100% - 32px)}section{padding:62px 0}.hero{padding:54px 0 42px;grid-template-columns:1fr;gap:27px}.hero h1{font-size:clamp(62px,17vw,92px)}.profile{justify-self:start;max-width:260px}.head{display:block}.head p{margin-top:11px}.cards,.skills,.two,.cases,.lab{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:5px}.routine{grid-template-columns:1fr}.footer{display:block}.formulas{grid-template-columns:1fr 1fr}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+a{color:inherit}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.eyebrow,.nav a,.date,.company,.tag,.mono{font-family:var(--mono)}
+.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green)}
+.muted{color:var(--muted)}
+nav{height:68px;position:sticky;top:0;z-index:10;background:#f1efe8ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;text-decoration:none;font-size:13px;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.mark{background:var(--ink);color:white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font:500 14px var(--display)}
+.links{display:flex;gap:22px;align-items:center}
+.links a{font-size:10px;letter-spacing:.7px;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--green)}
+.links .cta{background:var(--ink);color:white;padding:9px 13px;border-radius:3px}
+.hero{padding:76px 0 62px;display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center}
+.hero h1{font:500 clamp(62px,9vw,108px)/.91 var(--display);text-transform:uppercase;margin:20px 0;letter-spacing:-1px}
+.hero h1 span{color:var(--green)}
+.role{font-weight:800;letter-spacing:1.2px;text-transform:uppercase;font-size:14px}
+.intro{font-size:16px;color:var(--muted);max-width:660px;margin-top:18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;padding:12px 17px;border:1px solid var(--ink);border-radius:3px;font-size:12px;font-weight:800}
+.btn.primary{background:var(--green);border-color:var(--green);color:white}
+.profile{background:var(--ink);color:white;padding:17px;border-radius:5px;max-width:310px;justify-self:end;width:100%;box-shadow:12px 12px 0 var(--pale)}
+.photo{aspect-ratio:4/4.5;background:#89978e;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}
+.profile-info{padding:15px 3px 3px}
+.profile-info strong{display:block;font:500 24px var(--display);text-transform:uppercase}
+.profile-info small{font:10px/1.9 var(--mono);color:#c6d1c9}
+.ticker{overflow:hidden;background:var(--paper);border-block:1px solid var(--line)}
+.ticker-inner{display:flex;width:max-content;gap:35px;padding:13px 0;animation:slide 34s linear infinite}
+.ticker span{font:11px var(--mono);letter-spacing:1px;white-space:nowrap}
+.ticker b{color:var(--orange);padding-left:35px}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:78px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}
+.head h2{font:500 clamp(36px,6vw,58px)/1.02 var(--display);text-transform:uppercase;max-width:680px}
+.head p{font-size:13px;color:var(--muted);max-width:390px}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.about-copy,.about-points,.skill,.job,.edu{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:24px}
+.about-copy p{font-size:14px;color:var(--muted);margin-top:12px}
+.about-points{background:var(--pale)}
+.about-points h3{font:500 25px var(--display);text-transform:uppercase;margin-bottom:12px}
+.point{padding:10px 0;border-bottom:1px solid #c5d5c9;font-size:13px}
+.point:last-child{border:0}
+.point b{display:block}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.skill{padding:22px}
+.skill .icon{width:34px;height:34px;display:grid;place-items:center;background:var(--pale);color:var(--green);font:500 17px var(--display);border-radius:3px}
+.skill h3{font:500 22px var(--display);text-transform:uppercase;margin:13px 0 7px}
+.skill p{font-size:12px;color:var(--muted)}
+.skill .proof{font-size:11px;color:var(--green);font-weight:700;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+.trust{margin-top:16px;padding:24px 26px;background:var(--ink);color:white;border-radius:4px}
+.trust h3{font:500 27px var(--display);text-transform:uppercase;margin:7px 0}
+.trust p{font-size:13px;color:#d4ddd6;max-width:930px}
+.trust .eyebrow{color:#a7c3b0}
+.experience{display:grid;gap:11px}
+.job{display:grid;grid-template-columns:160px 1fr;gap:20px}
+.date{font-size:10px;color:var(--green);letter-spacing:.5px}
+.job h3{font:500 23px var(--display);text-transform:uppercase}
+.company{font-size:10px;color:var(--muted);margin:3px 0 8px}
+.job p{font-size:12px;color:var(--muted)}
+.job ul{margin:8px 0 0 16px;color:var(--muted);font-size:12px}
+.job li{padding:2px 0}
+.kpi-strip{background:var(--ink);color:white}
+.kpi-strip .eyebrow{color:#a7c3b0}
+.kpi-strip h2{font:500 clamp(34px,5vw,52px)/1.05 var(--display);text-transform:uppercase;margin:8px 0 10px}
+.kpi-strip p{font-size:13px;color:#c5cec7;max-width:680px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-size:10px;letter-spacing:.3px;padding:8px 10px;border:1px solid #59645d;border-radius:3px;color:#e3e9e4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.edu h3{font:500 24px var(--display);text-transform:uppercase;margin-bottom:12px}
+.edu-item{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.edu-item:last-child{border:0}
+.edu-item b{display:block;font-size:13px}
+footer{background:var(--green);color:white;padding:60px 0}
+.footer{display:flex;justify-content:space-between;gap:30px;align-items:end}
+.footer h2{font:500 clamp(42px,7vw,72px)/.95 var(--display);text-transform:uppercase}
+.footer p{font-size:12px;color:#d5e0d8;max-width:420px;margin-top:13px}
+.footlinks{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.footlinks a{border:1px solid #ffffff88;padding:9px 12px;text-decoration:none;font-size:11px;border-radius:3px}
+.copyright{font:10px var(--mono);color:#c6d8cc;margin-top:40px}
+@media(max-width:850px){.hero{grid-template-columns:1fr .65fr;gap:25px}.links{gap:12px}.links a:not(.cta){display:none}.skills{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.wrap{width:calc(100% - 32px)}section{padding:60px 0}.hero{padding:54px 0 42px;grid-template-columns:1fr;gap:27px}.hero h1{font-size:clamp(62px,17vw,92px)}.profile{justify-self:start;max-width:260px}.head{display:block}.head p{margin-top:11px}.about-grid,.skills,.two{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:5px}.footer{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-</style></head>
+</style>
+</head>
 <body>
-<nav><div class="wrap nav"><a class="brand" href="#inicio"><span class="mark">AP</span> ARITZ PÉREZ AGUILAR</a><div class="links"><a href="#management">Management</a><a href="#kpis">KPIs</a><a href="#operaciones">Operaciones</a><a href="#trayectoria">Trayectoria</a><a class="cta" href="#contacto">Contacto ↗</a></div></div></nav>
+<nav><div class="wrap nav"><a class="brand" href="#inicio"><span class="mark">AP</span> ARITZ PÉREZ AGUILAR</a><div class="links"><a href="#sobre-mi">Sobre mí</a><a href="#skills">Skills</a><a href="#trayectoria">Experiencia</a><a href="#kpis">KPIs</a><a class="cta" href="#contacto">Contacto ↗</a></div></div></nav>
 <main id="inicio">
-<header class="hero wrap"><div><div class="eyebrow">RETAIL · PEOPLE · PERFORMANCE · OPERATIONS</div><h1>DIRIGIR.<br><span>DESARROLLAR.</span><br>CONSEGUIR.</h1><div class="role">Retail Management & Store Operations</div><p class="intro">Me interesa cómo funciona una tienda de verdad: personas preparadas, operaciones bien ejecutadas, clientes que vuelven y objetivos que se convierten en resultados. Combino experiencia en retail, mentalidad operativa y análisis para dar el siguiente paso hacia posiciones de Assistant Store Manager y Store Manager.</p><div class="actions"><a class="btn primary" href="#management">Explorar competencias ↓</a><a class="btn" href="#trayectoria">Ver experiencia</a></div></div><aside class="profile"><div class="photo"><img src="CVparaClaude.jpeg" alt="Retrato de Aritz Pérez Aguilar"></div><div class="profile-info"><div class="eyebrow">PROFESSIONAL PROFILE</div><strong>Aritz Pérez Aguilar</strong><small>RETAIL · OPERATIONS · TEAM DEVELOPMENT<br>ESPAÑOL · ENGLISH C1 · FRANÇAIS B2</small></div></aside></header>
+<header class="hero wrap">
+<div><div class="eyebrow">RETAIL · PERSONAS · OPERACIONES</div><h1>PERSONAS.<br><span>INICIATIVA.</span><br>RESULTADOS.</h1><div class="role">Retail · Team Coordination · Operations</div>
+<p class="intro">Soy Aritz. Me gusta implicarme, asumir responsabilidades y ser alguien en quien el equipo pueda apoyarse. Mi experiencia en retail me ha llevado más allá de la atención y la venta: he participado en la gestión de planta, he coordinado equipos y me han confiado responsabilidades importantes en tienda. Ahora quiero dar el siguiente paso hacia una posición de manager o assistant.</p>
+<div class="actions"><a class="btn primary" href="#skills">Conoce mis skills ↓</a><a class="btn" href="#trayectoria">Mi experiencia</a></div></div>
+<aside class="profile"><div class="photo"><img src="CVparaClaude.jpeg" alt="Retrato de Aritz Pérez Aguilar"></div><div class="profile-info"><div class="eyebrow">PERFIL PROFESIONAL</div><strong>Aritz Pérez Aguilar</strong><small>RETAIL · TEAM COORDINATION · OPERATIONS<br>ESPAÑOL · ENGLISH C1 · FRANÇAIS B2</small></div></aside>
+</header>
 <div class="ticker"><div class="ticker-inner" id="ticker"></div></div>
-<section class="wrap" id="management"><div class="head"><div><div class="eyebrow">01 / MANAGEMENT MINDSET</div><h2>Una tienda. Un equipo. Un objetivo.</h2></div><p>El management conecta el rendimiento comercial con la experiencia del equipo y la calidad de las operaciones. Estas son las áreas que estructuran mi enfoque de gestión.</p></div><div class="cards"><article class="card"><div class="number">01</div><h3>Liderazgo de equipos</h3><p>Comunicación, coordinación, motivación, feedback y desarrollo de personas.</p></article><article class="card"><div class="number">02</div><h3>Rendimiento comercial</h3><p>Seguimiento de objetivos, lectura de KPIs, oportunidades y planes de acción.</p></article><article class="card"><div class="number">03</div><h3>Excelencia operativa</h3><p>Procesos consistentes, control de stock, organización y estándares de tienda.</p></article></div>
-<div class="trust-panel" style="margin-top:18px;padding:24px 26px;background:var(--pale);border-left:4px solid var(--green);border-radius:3px">
-  <div class="eyebrow">CONFIANZA · INICIATIVA · RESPONSABILIDAD</div>
-  <h3 style="font:500 25px var(--display);text-transform:uppercase;margin:8px 0">La confianza también se demuestra con responsabilidades.</h3>
-  <p style="font-size:13px;color:var(--muted);max-width:900px">Aunque mis puestos hayan sido de Sales Assistant, a lo largo de mi trayectoria los managers y assistants han depositado de forma continuada su confianza en mí para asumir responsabilidades que van más allá de la atención y la venta. Esa confianza se ha traducido en mayor autonomía, apoyo en la coordinación del equipo y en la gestión diaria de la tienda. Una experiencia que me ha permitido desarrollar criterio, iniciativa y sentido de la responsabilidad, y que refuerza mi motivación para dar el siguiente paso hacia una posición de management.</p>
-</div></section>
-<section class="dark" id="kpis"><div class="wrap"><div class="head"><div><div class="eyebrow">02 / BUSINESS INTELLIGENCE</div><h2>Los números cuentan la historia.</h2></div><p>Un manager no mira un KPI de forma aislada: busca relaciones, causas y decisiones. Indicadores habituales en la gestión retail.</p></div><div class="kpis">
-<div class="kpi"><div class="metric-label">Sales vs Target</div><strong>Ventas / objetivo</strong><p>Grado de cumplimiento del presupuesto comercial.</p></div><div class="kpi"><div class="metric-label">Conversion Rate</div><strong>Tickets / tráfico</strong><p>Capacidad de convertir visitas en compras.</p></div><div class="kpi"><div class="metric-label">ATV / ASP</div><strong>Venta media</strong><p>Valor medio por transacción o artículo, según definición.</p></div><div class="kpi"><div class="metric-label">UPT / IPC</div><strong>Unidades / ticket</strong><p>Unidades medias incluidas en cada compra.</p></div><div class="kpi"><div class="metric-label">Footfall</div><strong>Tráfico</strong><p>Volumen de visitantes de la tienda.</p></div><div class="kpi"><div class="metric-label">Sell-through</div><strong>Venta de stock</strong><p>Porcentaje de unidades disponibles que se venden.</p></div><div class="kpi"><div class="metric-label">Payroll %</div><strong>Coste laboral</strong><p>Coste de personal en relación con las ventas.</p></div><div class="kpi"><div class="metric-label">SPLH</div><strong>Ventas / hora</strong><p>Productividad comercial por hora trabajada.</p></div><div class="kpi"><div class="metric-label">Stock Turnover</div><strong>Rotación</strong><p>Velocidad de renovación del inventario.</p></div><div class="kpi"><div class="metric-label">Shrinkage</div><strong>Merma</strong><p>Pérdidas y diferencias de inventario.</p></div><div class="kpi"><div class="metric-label">NPS</div><strong>Experiencia</strong><p>Disposición del cliente a recomendar la marca.</p></div><div class="kpi"><div class="metric-label">LFL Growth</div><strong>Like-for-like</strong><p>Evolución comparable de ventas entre periodos.</p></div></div><p class="note">Las fórmulas y definiciones pueden variar según la compañía. Para cada análisis deben utilizarse las definiciones oficiales de la marca.</p></div></section>
-<section class="wrap" id="operaciones"><div class="head"><div><div class="eyebrow">03 / STORE OPERATIONS</div><h2>La excelencia está en el día a día.</h2></div><p>Una operación sólida permite que el equipo se centre en vender y atender bien. La consistencia sostiene los resultados.</p></div><div class="skills">
-<article class="skill"><div class="icon">↗</div><h3>People management</h3><p>Organizar, acompañar y desarrollar al equipo.</p><ul><li>Coordinación y asignación de tareas</li><li>Onboarding y formación</li><li>Feedback y seguimiento</li><li>Comunicación y resolución de conflictos</li><li>Planificación de turnos y cobertura</li></ul></article>
-<article class="skill"><div class="icon">▦</div><h3>Sales management</h3><p>Traducir objetivos en hábitos comerciales.</p><ul><li>Objetivos diarios y semanales</li><li>Briefings y reuniones</li><li>Coaching en técnicas de venta</li><li>Venta complementaria y fidelización</li><li>Planes de mejora por KPI</li></ul></article>
-<article class="skill"><div class="icon">⌂</div><h3>Store operations</h3><p>Garantizar que la tienda funcione correctamente.</p><ul><li>Apertura y cierre</li><li>Procedimientos y estándares</li><li>Gestión de caja y seguridad</li><li>Visual merchandising</li><li>Back office</li></ul></article>
-<article class="skill"><div class="icon">▤</div><h3>Stock management</h3><p>Disponibilidad, precisión y eficiencia.</p><ul><li>Recepción y reposición</li><li>Inventarios y cycle counts</li><li>Rotación y sell-through</li><li>Control de mermas</li><li>Gestión de stockroom</li></ul></article>
-<article class="skill"><div class="icon">◎</div><h3>Customer experience</h3><p>Crear experiencias coherentes y memorables.</p><ul><li>NPS y satisfacción</li><li>Gestión de incidencias</li><li>Clienteling y fidelización</li><li>Estándares de atención</li><li>Análisis de feedback</li></ul></article>
-<article class="skill"><div class="icon">▥</div><h3>Business control</h3><p>Entender el impacto económico de las decisiones.</p><ul><li>Presupuesto y forecast</li><li>Costes y payroll</li><li>Productividad por hora</li><li>Análisis de desviaciones</li><li>Seguimiento de acciones</li></ul></article>
-</div></section>
-<section class="wrap"><div class="head"><div><div class="eyebrow">04 / MANAGEMENT ROUTINES</div><h2>Gestionar es crear ritmo.</h2></div><p>Una cadencia de seguimiento permite detectar problemas pronto, actuar a tiempo y desarrollar al equipo.</p></div><div class="two"><article class="panel"><h3>Ritmo de gestión</h3><div class="routine"><div><b>Diario</b><span>Briefing, objetivos, cobertura, ventas y prioridades.</span></div><div><b>Semanal</b><span>KPIs, coaching, stock, turnos y acciones.</span></div><div><b>Mensual</b><span>Resultados, presupuesto, productividad y desarrollo.</span></div></div></article><article class="panel"><h3>Checklist de manager</h3><ul class="list"><li><b>Antes de abrir</b> · Equipo, briefing, prioridades y estándares.</li><li><b>Durante la jornada</b> · Seguimiento comercial y apoyo en sala.</li><li><b>Al cierre</b> · Resultados, caja, incidencias y handover.</li><li><b>Después</b> · Aprendizajes, responsables y próximos pasos.</li></ul></article></div></section>
-<section style="background:#e8e9e1"><div class="wrap"><div class="head"><div><div class="eyebrow">05 / PRACTICAL THINKING</div><h2>Del dato a la acción.</h2></div><p>Ejemplos de cómo estructurar una respuesta ante un KPI por debajo del objetivo, sin sacar conclusiones precipitadas.</p></div><div class="cases"><article class="case"><div class="tag">CASO PRÁCTICO 01 · CONVERSIÓN</div><h3>Entra tráfico, pero no convierte.</h3><p>Antes de atribuir el resultado al equipo, contrastar franjas horarias, disponibilidad de producto y comportamiento del cliente.</p><ol><li>Segmentar conversión por hora y día.</li><li>Revisar cobertura y distribución del equipo.</li><li>Comprobar tallas, producto y exposición.</li><li>Practicar acogida, detección de necesidad y cierre.</li><li>Medir el efecto y ajustar el plan.</li></ol><span class="demo">METODOLOGÍA ILUSTRATIVA</span></article><article class="case"><div class="tag">CASO PRÁCTICO 02 · PRODUCTIVIDAD</div><h3>Crece la venta y también el coste laboral.</h3><p>El objetivo no es recortar horas sin contexto: es ajustar la planificación a la demanda sin deteriorar el servicio.</p><ol><li>Analizar ventas y tráfico por franja.</li><li>Comparar SPLH y payroll %.</li><li>Revisar tareas operativas y horas punta.</li><li>Redistribuir cobertura según demanda.</li><li>Controlar ventas, servicio y coste.</li></ol><span class="demo">METODOLOGÍA ILUSTRATIVA</span></article></div></div></section>
 
-<section class="wrap" id="trayectoria"><div class="head"><div><div class="eyebrow">07 / PROFESSIONAL BACKGROUND</div><h2>Experiencia que construye criterio.</h2></div><p>Experiencia en entornos retail y operaciones tecnológicas. Una base práctica para seguir desarrollando responsabilidades de gestión.</p></div><div class="jobs">
-<article class="job"><div class="date">RETAIL EXPERIENCE</div><div><h3>Sales Assistant · Columbia</h3><div class="company">RETAIL / CUSTOMER EXPERIENCE</div><p>Atención al cliente, operativa de tienda y gestión de producto en retail especializado. Responsabilidad sobre las llaves de la tienda y confianza en tareas de apertura y cierre.</p></div></article>
-<article class="job"><div class="date">SEPT. 2024 — ENE. 2025</div><div><h3>Sales Assistant · Nike</h3><div class="company">MADRID</div><p>Atención personalizada, Assist PDA, asesoramiento de producto y experiencia de cliente. Gestión y coordinación del equipo en el día a día, junto con apoyo en recepción y control de stock.</p></div></article>
-<article class="job"><div class="date">NOV. 2023 — SEPT. 2024</div><div><h3>Sales Assistant · Adidas</h3><div class="company">MADRID</div><p>Gestión de planta y coordinación de la operativa en sala de ventas, junto con caja y pedidos, Stockroom, MPOS, personalización de producto y atención comercial.</p></div></article>
-<article class="job"><div class="date">JUN. — SEPT. 2023</div><div><h3>Sales Assistant · Foot Locker</h3><div class="company">MADRID</div><p>Atención al cliente, ventas, apertura y cierre, conteo de caja y apoyo a la operativa diaria.</p></div></article>
-<article class="job"><div class="date">OPERATIONS / IT</div><div><h3>Gestión de inventario IT · Santander / Irium</h3><div class="company">INVENTORY · AZURE · MICROSOFT INTUNE</div><p>Control de inventario de dispositivos, gestión de usuarios y permisos, Azure, Microsoft Intune, coordinación con Microsoft y seguimiento de activos.</p></div></article>
-<article class="job"><div class="date">FEB. — JUN. 2026</div><div><h3>Soporte Técnico Informático · CNIC</h3><div class="company">MADRID</div><p>Diagnóstico y mantenimiento de equipos, configuración de usuarios, soporte remoto y colaboración con el equipo IT para resolver incidencias.</p></div></article>
+<section class="wrap" id="sobre-mi">
+<div class="head"><div><div class="eyebrow">01 / SOBRE MÍ</div><h2>Me implico como si la tienda también fuera mía.</h2></div><p>Más que limitarme a cumplir mis tareas, me gusta entender qué necesita el equipo y qué hace falta para que el día salga bien.</p></div>
+<div class="about-grid">
+<article class="about-copy"><div class="eyebrow">MI FORMA DE TRABAJAR</div>
+<p>Me considero una persona responsable, resolutiva y con iniciativa. Disfruto trabajando con personas, organizando el trabajo y buscando soluciones cuando surge algún problema. En retail he aprendido a moverme en entornos dinámicos, mantener el foco en el cliente y no perder de vista lo que ocurre en el conjunto de la tienda.</p>
+<p>Una de mis fortalezas es que me gusta asumir responsabilidad. He tenido la oportunidad de apoyar la coordinación del equipo, ocuparme de la gestión de planta y asumir tareas que requieren confianza y autonomía. Me motiva seguir creciendo, aprender de buenos managers y convertir esa experiencia en un paso adelante profesional.</p></article>
+<aside class="about-points"><h3>Lo que mejor me define</h3>
+<div class="point"><b>Iniciativa</b>No espero a que me indiquen cada paso; observo y actúo.</div>
+<div class="point"><b>Coordinación</b>Me gusta ayudar a que el equipo esté organizado y enfocado.</div>
+<div class="point"><b>Responsabilidad</b>Me tomo en serio la confianza que depositan en mí.</div>
+<div class="point"><b>Adaptabilidad</b>Retail e IT me han enseñado a desenvolverme en entornos distintos.</div></aside>
+</div>
+<div class="trust"><div class="eyebrow">CONFIANZA · INICIATIVA · RESPONSABILIDAD</div><h3>La confianza se demuestra con hechos.</h3><p>Aunque mis contratos hayan sido de Sales Assistant, managers y assistants han confiado de forma continuada en mí para asumir responsabilidades que iban más allá de la venta y la atención al cliente. Esa confianza me ha permitido participar en la coordinación del equipo, en la gestión diaria de la tienda y en tareas que requieren autonomía. Para mí, es una señal de compromiso y una motivación para seguir creciendo hacia un puesto de management.</p></div>
+</section>
+
+<section class="wrap" id="skills">
+<div class="head"><div><div class="eyebrow">02 / MIS SKILLS</div><h2>Lo que sé hacer y dónde lo he puesto en práctica.</h2></div><p>Mis habilidades no son solo palabras en un perfil: son responsabilidades y tareas que he ido asumiendo en mis experiencias.</p></div>
+<div class="skills">
+<article class="skill"><div class="icon">↗</div><h3>Coordinación de equipos</h3><p>Me siento cómodo apoyando al equipo, organizando prioridades y colaborando para que el trabajo salga adelante.</p><div class="proof">EXPERIENCIA: NIKE · GESTIÓN Y COORDINACIÓN DE EQUIPO</div></article>
+<article class="skill"><div class="icon">▦</div><h3>Gestión de planta</h3><p>Organización de la sala de ventas, atención a lo que necesita la tienda y coordinación de las tareas en planta.</p><div class="proof">EXPERIENCIA: ADIDAS · GESTIÓN DE PLANTA</div></article>
+<article class="skill"><div class="icon">⌂</div><h3>Responsabilidad y confianza</h3><p>Autonomía, compromiso y cuidado de las responsabilidades que se me asignan.</p><div class="proof">EXPERIENCIA: COLUMBIA · RESPONSABILIDAD SOBRE LAS LLAVES DE TIENDA</div></article>
+<article class="skill"><div class="icon">◎</div><h3>Atención y experiencia cliente</h3><p>Escucha activa, asesoramiento de producto, resolución de necesidades y atención en momentos de alta afluencia.</p><div class="proof">EXPERIENCIA: NIKE · ADIDAS · FOOT LOCKER · COLUMBIA</div></article>
+<article class="skill"><div class="icon">▤</div><h3>Stock e inventario</h3><p>Control de mercancía y activos, seguimiento de inventario y organización de dispositivos y recursos.</p><div class="proof">EXPERIENCIA: RETAIL · SANTANDER / IRIUM</div></article>
+<article class="skill"><div class="icon">⌘</div><h3>Herramientas y tecnología</h3><p>Gestión de usuarios y permisos, administración de dispositivos y resolución de incidencias con herramientas Microsoft.</p><div class="proof">AZURE · MICROSOFT INTUNE · MICROSOFT 365 · POS</div></article>
+</div>
+</section>
+
+<section class="wrap" id="trayectoria">
+<div class="head"><div><div class="eyebrow">03 / MI EXPERIENCIA</div><h2>Una trayectoria variada, con responsabilidades reales.</h2></div><p>He trabajado en retail deportivo y en operaciones tecnológicas. De cada entorno me llevo experiencia práctica, capacidad de adaptación y nuevas herramientas.</p></div>
+<div class="experience">
+<article class="job"><div class="date">RETAIL EXPERIENCE</div><div><h3>Sales Assistant · Columbia</h3><div class="company">RETAIL / CUSTOMER EXPERIENCE</div><ul><li>Atención al cliente, operativa de tienda y gestión de producto.</li><li>Responsabilidad sobre las llaves de la tienda y confianza para asumir tareas de apertura y cierre.</li></ul></div></article>
+<article class="job"><div class="date">SEPT. 2024 — ENE. 2025</div><div><h3>Sales Assistant · Nike</h3><div class="company">MADRID</div><ul><li>Atención personalizada, asesoramiento de producto y experiencia de cliente.</li><li>Gestión y coordinación del equipo en el día a día.</li><li>Uso de Assist PDA y apoyo en recepción y control de stock.</li></ul></div></article>
+<article class="job"><div class="date">NOV. 2023 — SEPT. 2024</div><div><h3>Sales Assistant · Adidas</h3><div class="company">MADRID</div><ul><li>Gestión de planta y coordinación de la operativa en sala de ventas.</li><li>Gestión de caja y pedidos, Stockroom y MPOS.</li><li>Personalización de producto y atención comercial.</li></ul></div></article>
+<article class="job"><div class="date">JUN. — SEPT. 2023</div><div><h3>Sales Assistant · Foot Locker</h3><div class="company">MADRID</div><ul><li>Atención al cliente y ventas.</li><li>Apertura y cierre, conteo de caja y apoyo a la operativa diaria.</li></ul></div></article>
+<article class="job"><div class="date">OPERATIONS / IT</div><div><h3>Gestión de inventario IT · Santander / Irium</h3><div class="company">INVENTORY · AZURE · MICROSOFT INTUNE</div><ul><li>Gestión y control de inventario de distintos tipos de dispositivos.</li><li>Administración de usuarios, permisos y dispositivos mediante Azure y Microsoft Intune.</li><li>Coordinación y contacto directo con Microsoft para la gestión y resolución de cuestiones operativas.</li></ul></div></article>
+<article class="job"><div class="date">FEB. — JUN. 2026</div><div><h3>Soporte Técnico Informático · CNIC</h3><div class="company">MADRID</div><ul><li>Diagnóstico y mantenimiento de equipos y configuración de usuarios.</li><li>Soporte remoto y colaboración con el equipo IT para resolver incidencias.</li></ul></div></article>
+</div>
+</section>
+
+<section class="kpi-strip" id="kpis"><div class="wrap"><div class="eyebrow">04 / VISIÓN COMERCIAL</div><h2>Me gusta entender qué hay detrás de los resultados.</h2><p>Estoy familiarizado con los principales indicadores de rendimiento retail y con su utilidad para entender cómo evoluciona una tienda, detectar oportunidades y orientar acciones con el equipo.</p><div class="tags"><span class="tag">SALES VS TARGET</span><span class="tag">CONVERSION RATE</span><span class="tag">ATV / ASP</span><span class="tag">UPT / IPC</span><span class="tag">FOOTFALL</span><span class="tag">SELL-THROUGH</span><span class="tag">PAYROLL %</span><span class="tag">SPLH</span><span class="tag">STOCK TURNOVER</span><span class="tag">SHRINKAGE</span><span class="tag">NPS</span><span class="tag">LIKE-FOR-LIKE</span></div></div></section>
+
+<section class="wrap" id="formacion"><div class="head"><div><div class="eyebrow">05 / FORMACIÓN E IDIOMAS</div><h2>También fuera de la tienda.</h2></div></div><div class="two">
+<article class="edu"><h3>Formación</h3><div class="edu-item"><b>Técnico en Sistemas Microinformáticos y Redes</b>IES Villaverde · 2026</div><div class="edu-item"><b>Educación Secundaria Obligatoria</b>IES Beatriz Galindo · 2018</div></article>
+<article class="edu"><h3>Idiomas y herramientas</h3><div class="edu-item"><b>Español</b>Nativo</div><div class="edu-item"><b>Inglés</b>C1</div><div class="edu-item"><b>Francés</b>B2</div><div class="edu-item"><b>Herramientas</b>Excel · Microsoft 365 · Azure · Intune · Assist PDA · Stockroom · MPOS</div></article>
 </div></section>
-<section class="wrap"><div class="head"><div><div class="eyebrow">08 / EDUCATION & LANGUAGES</div><h2>Formación y herramientas.</h2></div></div><div class="two"><article class="panel"><h3>Formación</h3><ul class="list"><li><b>Técnico en Sistemas Microinformáticos y Redes</b> · IES Villaverde · 2026</li><li><b>Educación Secundaria Obligatoria</b> · IES Beatriz Galindo · 2018</li></ul></article><article class="panel"><h3>Idiomas & competencias</h3><ul class="list"><li><b>Español</b> · Nativo</li><li><b>Inglés</b> · C1</li><li><b>Francés</b> · B2</li><li><b>Herramientas</b> · Excel, Microsoft 365, Azure, Intune, sistemas de inventario retail y POS.</li></ul></article></div></section>
 </main>
-<footer id="contacto"><div class="wrap"><div class="footer"><div><div class="eyebrow" style="color:#d1e2d6">NEXT STEP</div><h2>Hablemos<br>de resultados.</h2><p>Abierto a oportunidades en Assistant Store Manager, Store Manager y Retail Operations, donde aportar experiencia de tienda, visión operativa y orientación al desarrollo de equipos.</p><div class="footlinks"><a href="mailto:Aritzperezaguilar@gmail.com">Email ↗</a><a href="tel:+34644454471">Teléfono ↗</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div><div class="eyebrow" style="color:#d1e2d6">ARITZ PÉREZ AGUILAR<br>RETAIL MANAGEMENT PORTFOLIO</div></div><div class="copyright">© <span id="year"></span> ARITZ PÉREZ AGUILAR · ESPAÑA</div></div></footer>
+<footer id="contacto"><div class="wrap"><div class="footer"><div><div class="eyebrow" style="color:#d1e2d6">SIGUIENTE PASO</div><h2>Con ganas de<br>seguir creciendo.</h2><p>Busco una oportunidad como Manager o Assistant en la que aportar iniciativa, responsabilidad, experiencia en tienda y capacidad para trabajar con equipos. Me gusta aprender, implicarme y hacer que las cosas sucedan.</p><div class="footlinks"><a href="mailto:Aritzperezaguilar@gmail.com">Email ↗</a><a href="tel:+34644454471">Teléfono ↗</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div><div class="eyebrow" style="color:#d1e2d6">ARITZ PÉREZ AGUILAR<br>RETAIL · PEOPLE · OPERATIONS</div></div><div class="copyright">© <span id="year"></span> ARITZ PÉREZ AGUILAR · ESPAÑA</div></div></footer>
 <script>
-const terms=['TEAM LEADERSHIP','SALES PERFORMANCE','STORE OPERATIONS','KPI MANAGEMENT','CUSTOMER EXPERIENCE','STOCK CONTROL','PEOPLE DEVELOPMENT'];const ticker=document.getElementById('ticker');[...terms,...terms].forEach(t=>{const s=document.createElement('span');s.textContent=t+' ';const b=document.createElement('b');b.textContent='✳';s.appendChild(b);ticker.appendChild(s)});
-const traffic=document.getElementById('traffic'),tickets=document.getElementById('tickets');function updateCalc(){const v=Number(traffic.value);tickets.max=v;if(Number(tickets.value)>v)tickets.value=v;const n=Number(tickets.value);document.getElementById('trafficOut').textContent=v.toLocaleString('es-ES');document.getElementById('ticketsOut').textContent=n.toLocaleString('es-ES');document.getElementById('conversion').textContent=(n/v*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';document.getElementById('conversionText').textContent=n+' tickets sobre '+v.toLocaleString('es-ES')+' visitantes.'}traffic.addEventListener('input',updateCalc);tickets.addEventListener('input',updateCalc);updateCalc();document.getElementById('year').textContent=new Date().getFullYear();
-</script></body></html>
+const terms=['TEAM COORDINATION','RETAIL EXPERIENCE','STORE OPERATIONS','CUSTOMER EXPERIENCE','STOCK & INVENTORY','INITIATIVE','RESPONSIBILITY'];const ticker=document.getElementById('ticker');[...terms,...terms].forEach(t=>{const s=document.createElement('span');s.textContent=t+' ';const b=document.createElement('b');b.textContent='✳';s.appendChild(b);ticker.appendChild(s)});document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
